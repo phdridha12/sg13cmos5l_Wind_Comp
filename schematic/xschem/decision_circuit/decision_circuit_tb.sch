@@ -15,64 +15,6 @@ L 4 15 -530 255 -530 {}
 L 4 315 -690 315 -530 {}
 L 4 315 -710 315 -690 {}
 L 4 315 -710 1135 -710 {}
-L 4 365 -830 365 -750 {}
-L 4 365 -750 385 -730 {}
-L 4 385 -730 395 -730 {}
-L 4 395 -730 405 -750 {}
-L 4 405 -770 405 -750 {}
-L 4 405 -770 405 -750 {}
-L 4 405 -750 415 -730 {}
-L 4 415 -730 425 -730 {}
-L 4 425 -730 445 -750 {}
-L 4 445 -830 445 -750 {}
-L 4 465 -830 505 -830 {}
-L 4 485 -830 505 -830 {}
-L 4 485 -830 485 -730 {}
-L 4 465 -730 485 -730 {}
-L 4 465 -730 505 -730 {}
-L 4 495 -730 505 -730 {}
-L 4 525 -830 525 -730 {}
-L 4 525 -830 535 -830 {}
-L 4 535 -830 575 -730 {}
-L 4 575 -730 585 -730 {}
-L 4 585 -830 585 -730 {}
-L 4 605 -830 605 -730 {}
-L 4 605 -830 635 -830 {}
-L 4 635 -830 655 -820 {}
-L 4 655 -820 665 -810 {}
-L 4 665 -810 665 -750 {}
-L 4 605 -730 635 -730 {}
-L 4 635 -730 655 -740 {}
-L 4 655 -740 665 -750 {}
-L 4 685 -730 725 -730 {}
-L 4 765 -730 795 -730 {}
-L 4 755 -740 765 -730 {}
-L 4 755 -810 755 -740 {}
-L 4 755 -820 755 -810 {}
-L 4 755 -820 765 -830 {}
-L 4 765 -830 795 -830 {}
-L 4 795 -830 805 -820 {}
-L 4 795 -730 805 -740 {}
-L 4 845 -830 875 -830 {}
-L 4 835 -820 845 -830 {}
-L 4 835 -820 835 -740 {}
-L 4 835 -740 845 -730 {}
-L 4 845 -730 875 -730 {}
-L 4 875 -730 885 -740 {}
-L 4 885 -820 885 -740 {}
-L 4 875 -830 885 -820 {}
-L 4 905 -830 905 -730 {}
-L 4 905 -830 915 -830 {}
-L 4 915 -830 945 -770 {}
-L 4 945 -770 975 -830 {}
-L 4 975 -830 985 -830 {}
-L 4 985 -830 985 -730 {}
-L 4 1015 -830 1015 -730 {}
-L 4 1015 -830 1055 -830 {}
-L 4 1055 -830 1065 -820 {}
-L 4 1065 -820 1065 -780 {}
-L 4 1055 -770 1065 -780 {}
-L 4 1015 -770 1055 -770 {}
 L 4 695 -710 695 -530 {}
 L 4 1135 -710 1375 -710 {}
 L 4 1375 -710 1375 -530 {}
@@ -133,40 +75,72 @@ C {lab_pin.sym} 855 -235 0 1 {name=p3 lab=vout}
 C {lab_pin.sym} 615 -205 0 0 {name=p4 lab=vota_n}
 C {lab_pin.sym} 705 -135 0 0 {name=p5 lab=vss}
 C {lab_pin.sym} 745 -135 0 1 {name=p6 lab=shift}
-C {code.sym} 255 -340 0 0 {name=1 name=01_DC_Transfer_Characteristic_(VTC_Thresholds) only_toplevel=false value="
-Vin vin 0 dc \{vcm\}
+C {code.sym} 255 -340 0 0 {name=d01 only_toplevel=false value="
+Vvota vota 0 dc \{vcm_ota\} pwl(0 0.2 25u 1.1 50u 0.2)
 .control
 save all
-dc Vin 0 1.2 1m
-meas dc vth_l WHEN v(vout)=0.6 RISE=1
-meas dc vth_h WHEN v(vout)=0.6 FALL=1
-let win_w = vth_h - vth_l
-print vth_l vth_h win_w
-write @name\\\\.raw v(vin) v(vout)
-plot v(vin) v(vout) v(vh) v(vl) title "01_dc_transfer_vos_sweep"
+set retraceplot
+tran 50n 50u
+meas tran vout_hi MAX v(vout)
+meas tran vout_lo MIN v(vout)
+let vmid_t = (vout_hi + vout_lo) / 2
+meas tran t_fwd WHEN v(vout)=$&vmid_t FALL=1
+meas tran t_rev WHEN v(vout)=$&vmid_t RISE=1
+meas tran vt_fwd FIND v(vota) AT=$&t_fwd
+meas tran vt_rev FIND v(vota) AT=$&t_rev
+set vhi_t = $&vout_hi
+set vlo_t = $&vout_lo
+set vtf_t = $&vt_fwd
+set vtr_t = $&vt_rev
+alter @vvota_n[dc] = 0.2
+dc Vvota 0.2 1.1 2m
+meas dc vhi_off MAX v(vout)
+meas dc vlo_off MIN v(vout)
+let vmid_off = (vhi_off + vlo_off) / 2
+meas dc vt_opp_lo WHEN v(vout)=$&vmid_off CROSS=1
+let vo_lo = v(vout)
+set vt_lo_val = $&vt_opp_lo
+set dc_lo = $curplot
+alter @vvota_n[dc] = 1.0
+dc Vvota 0.2 1.1 2m
+meas dc vhi_on MAX v(vout)
+meas dc vlo_on MIN v(vout)
+let vmid_on = (vhi_on + vlo_on) / 2
+meas dc vt_opp_hi WHEN v(vout)=$&vmid_on CROSS=1
+let vout_opp_lo = \{$dc_lo\}.vo_lo
+let vt_opp_lo = $vt_lo_val
+let vhyst_eff = vt_opp_lo - vt_opp_hi
+let vout_hi = $vhi_t
+let vout_lo = $vlo_t
+let vt_fwd = $vtf_t
+let vt_rev = $vtr_t
+print vout_hi vout_lo vt_fwd vt_rev vt_opp_lo vt_opp_hi vhyst_eff
+write dec_dc_hys.raw v(vota) vout_opp_lo v(vout)
+plot vout_opp_lo v(vout) title "d01_dec_dc_transfer_hysteresis"
 set hcopydevtype=svg
-hardcopy ../plots/@name\\\\.svg v(vin) v(vout) v(vh) v(vl) title "01_dc_transfer_vos_sweep"
-.endc
-"
-}
-C {code.sym} 355 -340 0 0 {name=2 only_toplevel=false value="
-Vin vin 0 dc \{vl\} ac 1
-.control
-save all
-op
-ac dec 50 1 1G
-let av_db = db(v(xcomp1.x2.net1))
-meas ac avdc_db FIND av_db AT=10
-let av_3db = avdc_db - 3
-meas ac f3db WHEN av_db=$&av_3db FALL=1
-print avdc_db f3db
-write @name\\\\.raw av_db
-plot av_db title "02_op_and_prebuffer_ac_gain"
-set hcopydevtype=svg
-hardcopy @name\\\\.svg av_db title "02_op_and_prebuffer_ac_gain"
+hardcopy @name\\\\.svg vout_opp_lo v(vout) title "d01_dec_dc_transfer_hysteresis"
 .endc
 "
 spice_ignore=true}
+C {code.sym} 355 -340 0 0 {name=2 only_toplevel=false value="
+Vvota vota 0 dc \{vcm_ota\}
+.control
+save all @n.xdec1.xm2.nsg13_lv_nmos[gm] @n.xdec1.xm2.nsg13_lv_nmos[ids] @n.xdec1.xm2.nsg13_lv_nmos[vth] @n.xdec1.xm2.nsg13_lv_nmos[vds] @n.xdec1.xm2.nsg13_lv_nmos[gds]
+op
+let iq_dec = -i(Vdd)
+let vout_dc = v(vout)
+let gm_xm2 = @n.xdec1.xm2.nsg13_lv_nmos[gm]
+let gds_xm2 = @n.xdec1.xm2.nsg13_lv_nmos[gds]
+let id_xm2 = @n.xdec1.xm2.nsg13_lv_nmos[ids]
+let av_xm2 = gm_xm2 / (gds_xm2 + 1e-15)
+print iq_dec vout_dc gm_xm2 id_xm2 av_xm2
+write dec_op_info.raw v(vout)
+plot v(vout) title "d02_dec_op_bias_gm_gds"
+set hcopydevtype=svg
+hardcopy @name\\\\.svg v(vout) title "d02_dec_op_bias_gm_gds"
+.endc
+"
+}
 C {code.sym} 255 -190 0 0 {name=3 only_toplevel=false value="
 Vin vin 0 dc \{vcm\}
 .control
@@ -308,26 +282,15 @@ value="
 "
       spice_ignore=true}
 C {code.sym} 345 -660 0 0 {name=params only_toplevel=false value="
-.param vdd=1.2 vss=0 vcm=0.6 vrise=0.3
-.param vh=\{vcm+vrise\} vl=\{vcm-vrise\}
-.param ibias=1u en=1.2 cload=100f rload=1G
-.param fin=10k vamp=0.6 tnom=27
-.param ac_vdd=0 ac_vss=0
+.param vdd=1.2 vss=0 tnom=27
+.param vcm_ota=0.72 vshift=0 cload_dec=20f
 .temp \{tnom\}
 .option method=gear
 .option savecurrents
-.option filetype=ascii
-.option color0=white
-.option color1=black
-.option hcopydevtype=svg
-Vdd vdd 0 dc \{vdd\} ac \{ac_vdd\}
-Vvh vh 0 dc \{vh\}
-Cload vout 0 \{cload\}
-Rload vout vss \{rload\}
-Vvl vl 0 dc \{vl\} ac 0
-Ibias vdd ibias dc \{ibias\}
-Vss vss 0 dc \{vss\} ac \{ac_vss\}
-Ven en 0 dc \{en\}
-"
-
-}
+Vdd vdd 0 dc \{vdd\}
+Vss vss 0 dc \{vss\}
+Vshift shift 0 dc \{vshift\}
+Vvota_n vota_n 0 dc \{vcm_ota\}
+Cload_dec vout 0 \{cload_dec\}
+* Xschem instance (decision_circuit.sym template=xdec1): xdec1 vdd vota vout vota_n vss shift decision_circuit
+"}
