@@ -1,0 +1,2 @@
+corner,process,temp,vdd,failure_reason_status,vth_l,vth_h,vos_l,vos_h,win_w,voh,vol,pstat,vos_l_status,vos_h_status,voh_status,vol_status,pstat_status,row_status
+mos_tt_stat_27C_1.2V,mos_tt_stat,27,1.2,voh = 5.70429e-06 < 0.98 FAILED,0.3001,0.8999,0.0001,-0.0001,0.5998,5.70429e-06,2.3665e-06,1.27318e-05,PASSED,PASSED,FAILED,PASSED,PASSED,FAILED

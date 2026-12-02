@@ -1,0 +1,347 @@
+** sch_path: /foss/designs/skills/sg13cmos5l_Wind_Comp/schematic/xschem/wind_comp/wind_comp_tb.sch
+
+.include /foss/pdks/ihp-sg13g2/libs.ref/sg13g2_stdcell/spice/sg13g2_stdcell.spice
+.include wind_comp_tb.save
+.control
+op
+write wind_comp_tb.raw
+.endc
+
+**.subckt wind_comp_tb
+xcomp1 vdd vh vout vin vl ibias vss en wind_comp
+**** begin user architecture code
+
+
+**nr_mc_sims=1
+**nr_workers=6
+**pvt_process = mos_tt, mos_ss, mos_ff, mos_sf, mos_fs
+**pvt_temp = -40, 27, 125
+**pvt_vdd = 1.08, 1.2, 1.32
+**results_plot_begin
+**vth_l [V]
+**vth_h [V]
+**vos_l [V], <-20m, >20m
+**vos_h [V], <-20m, >20m
+**win_w [V]
+**voh [V], <0.98
+**vol [V], >0.1
+**pstat [W], >30u
+**avdc_db [dB], <30
+**psrr_1k [dB], <35
+**cmrr_1k [dB], <45
+**tplh [s], >20n
+**tphl [s], >20n
+**trise [s], >3n
+**tfall [s], >3n
+**results_plot_end
+Vin vin_dc_node 0 dc {vcm} ac 0
+Vtran vin vin_dc_node dc 0 ac 0 pulse(0 0.06 1u 100p 100p 5u 10u)
+.control
+save v(vin) v(vout) v(vdd) v(vl) v(vh) i(vdd) v(xcomp1.x2.net1)
+op
+let vdd_op = v(vdd)
+let vmid_op = v(vdd) / 2
+let vl_op = v(vl)
+let vh_op = v(vh)
+let vcm_op = v(vin)
+let v10_op = 0.1 * v(vdd)
+let v90_op = 0.9 * v(vdd)
+let pstat_op = -i(vdd) * v(vdd)
+set vdd_val = $&vdd_op
+set vmid_val = $&vmid_op
+set vl_val = $&vl_op
+set vh_val = $&vh_op
+set vcm_val = $&vcm_op
+set v10_val = $&v10_op
+set v90_val = $&v90_op
+set pstat_val = $&pstat_op
+dc Vin 0 $vdd_val 2m
+meas dc vth_l WHEN v(vout)=$vmid_val RISE=1
+meas dc vth_h WHEN v(vout)=$vmid_val FALL=1
+meas dc voh MAX v(vout)
+meas dc vol MIN v(vout)
+set vth_l_val = $&vth_l
+set vth_h_val = $&vth_h
+set voh_val = $&voh
+set vol_val = $&vol
+let v_lo = $vth_l_val - 0.03
+let v_hi = $vth_l_val + 0.03
+set v_lo_val = $&v_lo
+set v_hi_val = $&v_hi
+dc Vin $v_lo_val $v_hi_val 100u
+meas dc vth_l_fine WHEN v(vout)=$vmid_val RISE=1
+set vth_l_val = $&vth_l_fine
+meas dc vin_ac WHEN v(xcomp1.x2.net1)=$vmid_val CROSS=1
+set vin_ac_val = $&vin_ac
+let vh_lo = $vth_h_val - 0.012
+let vh_hi = $vth_h_val + 0.012
+set vh_lo_val = $&vh_lo
+set vh_hi_val = $&vh_hi
+dc Vin $vh_lo_val $vh_hi_val 100u
+meas dc vth_h_fine WHEN v(vout)=$vmid_val FALL=1
+set vth_h_val = $&vth_h_fine
+let vos_l_f = $vth_l_val - $vl_val
+let vos_h_f = $vth_h_val - $vh_val
+let win_w_f = $vth_h_val - $vth_l_val
+set vos_l_val = $&vos_l_f
+set vos_h_val = $&vos_h_f
+set win_w_val = $&win_w_f
+alter @vin[dc] = $vin_ac_val
+alter @vin[acmag] = 1
+alter @vdd[acmag] = 0
+alter @vvl[acmag] = 0
+ac lin 2 1k 2k
+let adm = mag(v(xcomp1.x2.net1))
+let adm_1k = adm[0]
+let avdc_db = 20 * log10(adm_1k + 1e-15)
+set adm_1k_val = $&adm_1k
+set avdc_db_val = $&avdc_db
+alter @vin[acmag] = 0
+alter @vdd[acmag] = 1
+alter @vvl[acmag] = 0
+ac lin 2 1k 2k
+let avdd = mag(v(xcomp1.x2.net1))
+let avdd_1k = avdd[0]
+let psrr_1k = 20 * log10(($adm_1k_val + 1e-15) / (avdd_1k + 1e-15))
+set psrr_1k_val = $&psrr_1k
+alter @vin[acmag] = 1
+alter @vdd[acmag] = 0
+alter @vvl[acmag] = 1
+ac lin 2 1k 2k
+let acm = mag(v(xcomp1.x2.net1))
+let acm_1k = acm[0]
+let cmrr_1k = 20 * log10(($adm_1k_val + 1e-15) / (acm_1k + 1e-15))
+set cmrr_1k_val = $&cmrr_1k
+alter @vin[acmag] = 0
+alter @vdd[acmag] = 0
+alter @vvl[acmag] = 0
+alter @vin[dc] = 0.27
+tran 500p 10u
+meas tran tplh TRIG v(vin) VAL=0.3 RISE=1 TARG v(vout) VAL=$vmid_val RISE=1
+meas tran tphl TRIG v(vin) VAL=0.3 FALL=1 TARG v(vout) VAL=$vmid_val FALL=1
+meas tran trise TRIG v(vout) VAL=$v10_val RISE=1 TARG v(vout) VAL=$v90_val RISE=1
+meas tran tfall TRIG v(vout) VAL=$v90_val FALL=1 TARG v(vout) VAL=$v10_val FALL=1
+alter @vin[dc] = $vcm_val
+let vth_l = $vth_l_val
+let vth_h = $vth_h_val
+let vos_l = $vos_l_val
+let vos_h = $vos_h_val
+let win_w = $win_w_val
+let voh = $voh_val
+let vol = $vol_val
+let pstat = $pstat_val
+let avdc_db = $avdc_db_val
+let psrr_1k = $psrr_1k_val
+let cmrr_1k = $cmrr_1k_val
+echo results_save_begin
+print vth_l
+print vth_h
+print vos_l
+print vos_h
+print win_w
+print voh
+print vol
+print pstat
+print avdc_db
+print psrr_1k
+print cmrr_1k
+print tplh
+print tphl
+print trise
+print tfall
+echo results_save_end
+.endc
+
+
+
+
+
+.lib cornerMOSlv.lib mos_tt_stat
+.lib cornerMOShv.lib mos_tt_stat
+.lib cornerMOSCAP.lib moscap_tt
+.lib cornerCAP.lib cap_typ
+.lib cornerRES.lib res_typ
+.lib cornerDIO.lib dio_tt
+
+
+
+
+.param vdd=1.2 vss=0 vcm=0.6 vrise=0.3
+.param vh={vcm+vrise} vl={vcm-vrise}
+.param ibias=1u en=1.2 cload=100f rload=1G
+.param fin=10k vamp=0.6 tnom=27
+.param ac_vdd=0 ac_vss=0
+.temp {tnom}
+.option method=gear
+.option savecurrents
+.option filetype=ascii
+.option color0=white
+.option color1=black
+.option hcopydevtype=svg
+Vdd vdd 0 dc {vdd} ac {ac_vdd}
+Vvh vh 0 dc {vh}
+Cload vout 0 {cload}
+Rload vout vss {rload}
+Vvl vl 0 dc {vl} ac 0
+Ibias vdd ibias dc {ibias}
+Vss vss 0 dc {vss} ac {ac_vss}
+Ven en 0 dc {en}
+
+
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  wind_comp/wind_comp.sym # of pins=8
+** sym_path: /foss/designs/skills/sg13cmos5l_Wind_Comp/schematic/xschem/wind_comp/wind_comp.sym
+** sch_path: /foss/designs/skills/sg13cmos5l_Wind_Comp/schematic/xschem/wind_comp/wind_comp.sch
+.subckt wind_comp vdd vh vout vin vl ibias vss en
+*.iopin vdd
+*.iopin vout
+*.iopin vl
+*.iopin vh
+*.iopin ibias
+*.iopin vss
+*.iopin vin
+x1 vdd net1 vh vin ibias vss en comparator
+x2 vdd net2 vin vl ibias vss en comparator
+x3 vout net1 net2 VDD VSS sg13g2_and2_2
+.ends
+
+
+* expanding   symbol:  comparator/comparator.sym # of pins=7
+** sym_path: /foss/designs/skills/sg13cmos5l_Wind_Comp/schematic/xschem/comparator/comparator.sym
+** sch_path: /foss/designs/skills/sg13cmos5l_Wind_Comp/schematic/xschem/comparator/comparator.sch
+.subckt comparator vdd vout v- v+ ibias vss en
+*.iopin vdd
+*.iopin vss
+*.iopin v-
+*.iopin v+
+*.iopin ibias
+*.iopin vout
+*.iopin en
+XM6 votap v+ tail vss sg13_lv_nmos w=0.26u l=3u ng=1 m=2 mm_ok=1
+XM8 vdd votap votap vdd sg13_lv_pmos w=0.35u l=1u ng=1 m=2 mm_ok=1
+XM9 votan v- tail vss sg13_lv_nmos w=0.26u l=3u ng=1 m=2 mm_ok=1
+XM10 vdd votan votan vdd sg13_lv_pmos w=0.35u l=1u ng=1 m=2 mm_ok=1
+XM11 tail ibias_en vss vss sg13_lv_nmos w=5u l=3u ng=1 m=4 mm_ok=1
+x1 vdd votan vom vop vss vss decision_circuit
+x2 vdd votap vop vom vss vss decision_circuit
+x3 net2 net1 VDD VSS sg13g2_inv_16
+x4 vdd ibias_en vop vom net1 vss en_n en final_stage_ota
+x5 vout net2 VDD VSS sg13g2_inv_16
+XM12 ibias_en ibias_en vss vss sg13_lv_nmos w=5u l=3u ng=1 m=2 mm_ok=1
+XMB1 vdd en votap vdd sg13_lv_pmos w=0.15u l=0.13u ng=1 m=1 mm_ok=1
+XMB2 vdd en votan vdd sg13_lv_pmos w=0.15u l=0.13u ng=1 m=1 mm_ok=1
+XMB5 vss en_n ibias_en vss sg13_lv_nmos w=0.15u l=0.13u ng=1 m=1 mm_ok=1
+x6 en_n en vdd vss sg13g2_inv_1
+XMB3 ibias_en en ibias vss sg13_lv_nmos w=0.15u l=0.13u ng=1 m=3 mm_ok=1
+x7 en VDD VSS sg13g2_antennanp
+XM1 vss vss votan vss sg13_lv_nmos w=0.26u l=0.5u ng=1 m=2 mm_ok=1
+XM2 vss vss votap vss sg13_lv_nmos w=0.26u l=0.5u ng=1 m=2 mm_ok=1
+XM3 vss vss ibias_en vss sg13_lv_nmos w=5u l=0.5u ng=1 m=2 mm_ok=1
+XM5 vss vss vss vss sg13_lv_nmos w=63.72u l=0.5u ng=20 m=1 mm_ok=1
+XM4 vdd vdd vdd vdd sg13_lv_pmos w=17.88u l=0.5u ng=20 m=1 mm_ok=1
+.ends
+
+
+* expanding   symbol:  sg13cmos5l_stdcells/sg13cmos5l_and2_2.sym # of pins=3
+** sym_path: /foss/pdks/ihp-sg13cmos5l/libs.tech/xschem/sg13cmos5l_stdcells/sg13cmos5l_and2_2.sym
+** sch_path: /foss/pdks/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/sch/xschem/sg13cmos5l_and2_2.sch
+.subckt sg13cmos5l_and2_2 X A B VDD VSS
+
+*.ipin A
+*.ipin B
+*.opin X
+XM1 net1 A net2 VSS sg13_lv_nmos w=640.00n l=130.00n ng=1 m=1 mm_ok=1
+XM2 net2 B VSS VSS sg13_lv_nmos w=640.00n l=130.00n ng=1 m=1 mm_ok=1
+XM3 X net1 VSS VSS sg13_lv_nmos w=1.48u l=130.00n ng=2 m=1 mm_ok=1
+XM4 net1 B VDD VDD sg13_lv_pmos w=840.00n l=130.00n ng=1 m=1 mm_ok=1
+XM5 net1 A VDD VDD sg13_lv_pmos w=840.00n l=130.00n ng=1 m=1 mm_ok=1
+XM6 X net1 VDD VDD sg13_lv_pmos w=2.24u l=130.00n ng=2 m=1 mm_ok=1
+.ends
+
+
+* expanding   symbol:  decision_circuit/decision_circuit.sym # of pins=6
+** sym_path: /foss/designs/skills/sg13cmos5l_Wind_Comp/schematic/xschem/decision_circuit/decision_circuit.sym
+** sch_path: /foss/designs/skills/sg13cmos5l_Wind_Comp/schematic/xschem/decision_circuit/decision_circuit.sch
+.subckt decision_circuit vdd vota vout vota_n vss shift
+*.iopin vota
+*.iopin shift
+*.iopin vota_n
+*.iopin vdd
+*.iopin vss
+*.iopin vout
+XM1 vout vota vdd vdd sg13_lv_pmos w=0.7u l=1u ng=1 m=1 mm_ok=1
+XM2 vout vout shift vss sg13_lv_nmos w=0.26u l=10u ng=1 m=2 mm_ok=1
+XM3 vout vota_n shift vss sg13_lv_nmos w=0.26u l=10u ng=1 m=2 mm_ok=1
+XM4 vss vss vout vss sg13_lv_nmos w=0.26u l=0.5u ng=1 m=4 mm_ok=1
+XM5 vdd vdd vout vdd sg13_lv_pmos w=0.35u l=0.5u ng=1 m=2 mm_ok=1
+.ends
+
+
+* expanding   symbol:  sg13cmos5l_stdcells/sg13cmos5l_inv_16.sym # of pins=2
+** sym_path: /foss/pdks/ihp-sg13cmos5l/libs.tech/xschem/sg13cmos5l_stdcells/sg13cmos5l_inv_16.sym
+** sch_path: /foss/pdks/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/sch/xschem/sg13cmos5l_inv_16.sch
+.subckt sg13cmos5l_inv_16 Y A VDD VSS
+
+*.opin Y
+*.ipin A
+XM1 Y A VSS VSS sg13_lv_nmos w=11.84u l=130.00n ng=16 m=1 mm_ok=1
+XM2 Y A VDD VDD sg13_lv_pmos w=17.92u l=130.00n ng=16 m=1 mm_ok=1
+.ends
+
+
+* expanding   symbol:  final_stage_ota/final_stage_ota.sym # of pins=8
+** sym_path: /foss/designs/skills/sg13cmos5l_Wind_Comp/schematic/xschem/final_stage_ota/final_stage_ota.sym
+** sch_path: /foss/designs/skills/sg13cmos5l_Wind_Comp/schematic/xschem/final_stage_ota/final_stage_ota.sch
+.subckt final_stage_ota vdd iout vop vom vout vss en_n en
+*.iopin vdd
+*.iopin vom
+*.iopin vop
+*.iopin vss
+*.iopin vout
+*.iopin iout
+*.ipin en_n
+*.ipin en
+XM1 vdd ibp vt vdd sg13_lv_pmos w=1u l=3u ng=1 m=2 mm_ok=1
+XM2 n_mrr n_mrr vss vss sg13_lv_nmos w=0.15u l=3u ng=1 m=2 mm_ok=1
+XM3 vt vom n_mrr vdd sg13_lv_pmos w=3.12u l=1u ng=1 m=2 mm_ok=1
+XM4 vout n_mrr vss vss sg13_lv_nmos w=0.15u l=3u ng=1 m=2 mm_ok=1
+XM5 vt vop vout vdd sg13_lv_pmos w=3.12u l=1u ng=1 m=2 mm_ok=1
+XM6 ibp iout vss vss sg13_lv_nmos w=5u l=3u ng=1 m=2 mm_ok=1
+XM7 vdd ibp ibp vdd sg13_lv_pmos w=1u l=3u ng=1 m=1 mm_ok=1
+XMB3 vss en_n n_mrr vss sg13_lv_nmos w=0.15u l=0.13u ng=1 m=1 mm_ok=1
+XMB4 vdd en ibp vdd sg13_lv_pmos w=0.15u l=0.13u ng=1 m=1 mm_ok=1
+XM8 vss vss n_mrr vss sg13_lv_nmos w=0.15u l=0.5u ng=1 m=2 mm_ok=1
+XM9 vss vss vout vss sg13_lv_nmos w=0.15u l=0.5u ng=1 m=2 mm_ok=1
+XM10 vss vss ibp vss sg13_lv_nmos w=5u l=0.5u ng=1 m=2 mm_ok=1
+XM11 vdd vdd vt vdd sg13_lv_pmos w=0.5u l=0.5u ng=1 m=2 mm_ok=1
+XM12 vdd vdd ibp vdd sg13_lv_pmos w=0.5u l=0.5u ng=1 m=2 mm_ok=1
+XM13 vdd vdd vout vdd sg13_lv_pmos w=3.12u l=0.5u ng=1 m=2 mm_ok=1
+XM14 vdd vdd n_mrr vdd sg13_lv_pmos w=3.12u l=0.5u ng=1 m=2 mm_ok=1
+.ends
+
+
+* expanding   symbol:  sg13cmos5l_stdcells/sg13cmos5l_inv_1.sym # of pins=2
+** sym_path: /foss/pdks/ihp-sg13cmos5l/libs.tech/xschem/sg13cmos5l_stdcells/sg13cmos5l_inv_1.sym
+** sch_path: /foss/pdks/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/sch/xschem/sg13cmos5l_inv_1.sch
+.subckt sg13cmos5l_inv_1 Y A VDD VSS
+
+*.opin Y
+*.ipin A
+XM1 Y A VSS VSS sg13_lv_nmos w=740.00n l=130.00n ng=1 m=1 mm_ok=1
+XM2 Y A VDD VDD sg13_lv_pmos w=1.12u l=130.00n ng=1 m=1 mm_ok=1
+.ends
+
+
+* expanding   symbol:  sg13cmos5l_stdcells/sg13cmos5l_antennanp.sym # of pins=1
+** sym_path: /foss/pdks/ihp-sg13cmos5l/libs.tech/xschem/sg13cmos5l_stdcells/sg13cmos5l_antennanp.sym
+** sch_path: /foss/pdks/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/sch/xschem/sg13cmos5l_antennanp.sch
+.subckt sg13cmos5l_antennanp A VDD VSS
+
+*.ipin A
+XD1 VSS A dantenna l=0.78u w=0.78u
+XD2 A VDD dpantenna l=1.34u w=1.05u
+.ends
+
+.end

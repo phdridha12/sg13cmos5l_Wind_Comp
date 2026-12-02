@@ -5,121 +5,135 @@ V {}
 S {}
 F {}
 E {}
-L 4 570 -210 570 -70 {}
-L 4 570 -70 980 -70 {}
-L 4 830 -830 830 -590 {}
-L 4 550 -870 550 -830 {}
-L 4 550 -870 810 -870 {}
-L 4 810 -870 810 -830 {}
-L 4 530 -590 830 -590 {}
-L 4 530 -830 830 -830 {}
-L 4 530 -830 530 -590 {}
-L 4 240 -960 1360 -960 {}
-L 4 0 -960 240 -960 {}
-L 4 300 -1120 300 -960 {}
-L 4 300 -1140 300 -1120 {}
-L 4 300 -1140 1120 -1140 {}
-L 4 1120 -1140 1120 -960 {}
-L 4 350 -1260 350 -1180 {}
-L 4 350 -1180 370 -1160 {}
-L 4 370 -1160 380 -1160 {}
-L 4 380 -1160 390 -1180 {}
-L 4 390 -1200 390 -1180 {}
-L 4 390 -1200 390 -1180 {}
-L 4 390 -1180 400 -1160 {}
-L 4 400 -1160 410 -1160 {}
-L 4 410 -1160 430 -1180 {}
-L 4 430 -1260 430 -1180 {}
-L 4 450 -1260 490 -1260 {}
-L 4 470 -1260 490 -1260 {}
-L 4 470 -1260 470 -1160 {}
-L 4 450 -1160 470 -1160 {}
-L 4 450 -1160 490 -1160 {}
-L 4 480 -1160 490 -1160 {}
-L 4 510 -1260 510 -1160 {}
-L 4 510 -1260 520 -1260 {}
-L 4 520 -1260 560 -1160 {}
-L 4 560 -1160 570 -1160 {}
-L 4 570 -1260 570 -1160 {}
-L 4 590 -1260 590 -1160 {}
-L 4 590 -1260 620 -1260 {}
-L 4 620 -1260 640 -1250 {}
-L 4 640 -1250 650 -1240 {}
-L 4 650 -1240 650 -1180 {}
-L 4 590 -1160 620 -1160 {}
-L 4 620 -1160 640 -1170 {}
-L 4 640 -1170 650 -1180 {}
-L 4 670 -1160 710 -1160 {}
-L 4 750 -1160 780 -1160 {}
-L 4 740 -1170 750 -1160 {}
-L 4 740 -1240 740 -1170 {}
-L 4 740 -1250 740 -1240 {}
-L 4 740 -1250 750 -1260 {}
-L 4 750 -1260 780 -1260 {}
-L 4 780 -1260 790 -1250 {}
-L 4 780 -1160 790 -1170 {}
-L 4 830 -1260 860 -1260 {}
-L 4 820 -1250 830 -1260 {}
-L 4 820 -1250 820 -1170 {}
-L 4 820 -1170 830 -1160 {}
-L 4 830 -1160 860 -1160 {}
-L 4 860 -1160 870 -1170 {}
-L 4 870 -1250 870 -1170 {}
-L 4 860 -1260 870 -1250 {}
-L 4 890 -1260 890 -1160 {}
-L 4 890 -1260 900 -1260 {}
-L 4 900 -1260 930 -1200 {}
-L 4 930 -1200 960 -1260 {}
-L 4 960 -1260 970 -1260 {}
-L 4 970 -1260 970 -1160 {}
-L 4 1000 -1260 1000 -1160 {}
-L 4 1000 -1260 1040 -1260 {}
-L 4 1040 -1260 1050 -1250 {}
-L 4 1050 -1250 1050 -1210 {}
-L 4 1040 -1200 1050 -1210 {}
-L 4 1000 -1200 1040 -1200 {}
-L 7 420 -140 470 -190 {}
-L 7 420 -140 480 -110 {}
-L 7 580 -210 580 -90 {}
-L 7 570 -210 580 -210 {}
-L 7 640 -210 640 -70 {}
-L 7 640 -210 660 -210 {}
-L 7 660 -210 660 -70 {}
-L 7 690 -210 690 -70 {}
-L 7 690 -210 710 -210 {}
-L 7 710 -210 710 -70 {}
-L 7 750 -210 750 -70 {}
-L 7 750 -210 770 -210 {}
-L 7 770 -210 770 -70 {}
-L 7 790 -210 790 -70 {}
-L 7 790 -210 810 -210 {}
-L 7 810 -210 810 -70 {}
-L 7 850 -210 850 -70 {}
-L 7 850 -210 870 -210 {}
-L 7 870 -210 870 -70 {}
-L 7 900 -210 900 -70 {}
-L 7 900 -210 920 -210 {}
-L 7 580 -70 640 -70 {}
-L 7 660 -70 690 -70 {}
-L 7 710 -70 750 -70 {}
-L 7 770 -70 790 -70 {}
-L 7 810 -70 840 -70 {}
-L 7 840 -70 850 -70 {}
-L 7 870 -70 900 -70 {}
-L 7 580 -90 580 -70 {}
-L 8 570 -170 970 -170 {}
-L 10 570 -70 650 -190 {}
-L 10 650 -190 700 -70 {}
-L 10 700 -70 760 -190 {}
-L 10 760 -190 800 -70 {}
-L 10 800 -70 860 -190 {}
-L 10 860 -190 910 -70 {}
-L 12 570 -90 970 -90 {}
-A 7 425.2702702702703 -143.7837837837838 64.31708453466086 45.93640038566023 282.3772319264831 {}
-A 7 475 -145 7.071067811865476 315 360 {}
-A 7 505 -145 7.071067811865476 315 360 {}
-A 7 535 -145 7.071067811865476 315 360 {}
-A 7 425 -185 7.071067811865476 315 360 {}
+L 4 1060 -460 1060 -220 {}
+L 4 780 -500 780 -460 {}
+L 4 780 -500 1040 -500 {}
+L 4 1040 -500 1040 -460 {}
+L 4 760 -220 1060 -220 {}
+L 4 760 -460 1060 -460 {}
+L 4 760 -460 760 -220 {}
+L 4 250 -520 1370 -520 {}
+L 4 10 -520 250 -520 {}
+L 4 310 -680 310 -520 {}
+L 4 310 -700 310 -680 {}
+L 4 310 -700 1130 -700 {}
+L 4 360 -820 360 -740 {}
+L 4 360 -740 380 -720 {}
+L 4 380 -720 390 -720 {}
+L 4 390 -720 400 -740 {}
+L 4 400 -760 400 -740 {}
+L 4 400 -760 400 -740 {}
+L 4 400 -740 410 -720 {}
+L 4 410 -720 420 -720 {}
+L 4 420 -720 440 -740 {}
+L 4 440 -820 440 -740 {}
+L 4 460 -820 500 -820 {}
+L 4 480 -820 500 -820 {}
+L 4 480 -820 480 -720 {}
+L 4 460 -720 480 -720 {}
+L 4 460 -720 500 -720 {}
+L 4 490 -720 500 -720 {}
+L 4 520 -820 520 -720 {}
+L 4 520 -820 530 -820 {}
+L 4 530 -820 570 -720 {}
+L 4 570 -720 580 -720 {}
+L 4 580 -820 580 -720 {}
+L 4 600 -820 600 -720 {}
+L 4 600 -820 630 -820 {}
+L 4 630 -820 650 -810 {}
+L 4 650 -810 660 -800 {}
+L 4 660 -800 660 -740 {}
+L 4 600 -720 630 -720 {}
+L 4 630 -720 650 -730 {}
+L 4 650 -730 660 -740 {}
+L 4 680 -720 720 -720 {}
+L 4 760 -720 790 -720 {}
+L 4 750 -730 760 -720 {}
+L 4 750 -800 750 -730 {}
+L 4 750 -810 750 -800 {}
+L 4 750 -810 760 -820 {}
+L 4 760 -820 790 -820 {}
+L 4 790 -820 800 -810 {}
+L 4 790 -720 800 -730 {}
+L 4 840 -820 870 -820 {}
+L 4 830 -810 840 -820 {}
+L 4 830 -810 830 -730 {}
+L 4 830 -730 840 -720 {}
+L 4 840 -720 870 -720 {}
+L 4 870 -720 880 -730 {}
+L 4 880 -810 880 -730 {}
+L 4 870 -820 880 -810 {}
+L 4 900 -820 900 -720 {}
+L 4 900 -820 910 -820 {}
+L 4 910 -820 940 -760 {}
+L 4 940 -760 970 -820 {}
+L 4 970 -820 980 -820 {}
+L 4 980 -820 980 -720 {}
+L 4 1010 -820 1010 -720 {}
+L 4 1010 -820 1050 -820 {}
+L 4 1050 -820 1060 -810 {}
+L 4 1060 -810 1060 -770 {}
+L 4 1050 -760 1060 -770 {}
+L 4 1010 -760 1050 -760 {}
+L 4 690 -700 690 -520 {}
+L 4 1130 -700 1370 -700 {}
+L 4 1370 -700 1370 -520 {}
+L 4 0 -630 310 -630 {}
+L 4 0 -630 0 -520 {}
+L 4 0 -520 20 -520 {}
+L 4 890 -700 890 -650 {}
+L 4 860 -620 890 -650 {}
+L 4 890 -650 920 -620 {}
+L 4 920 -630 920 -620 {}
+L 4 910 -620 920 -620 {}
+L 4 860 -630 860 -620 {}
+L 4 860 -620 870 -620 {}
+L 4 870 -610 890 -610 {}
+L 4 870 -610 870 -570 {}
+L 4 870 -570 890 -570 {}
+L 4 890 -610 890 -570 {}
+L 4 900 -610 900 -570 {}
+L 4 900 -610 900 -570 {}
+L 4 900 -610 910 -610 {}
+L 4 910 -610 920 -600 {}
+L 4 920 -600 920 -590 {}
+L 4 900 -590 920 -590 {}
+L 4 900 -590 910 -590 {}
+L 4 910 -590 920 -570 {}
+L 4 700 -180 700 -60 {}
+L 4 700 -60 1010 -60 {}
+L 4 1080 -720 1120 -720 {}
+L 4 1135 -820 1135 -720 {}
+L 4 1135 -820 1175 -820 {}
+L 4 1175 -820 1185 -810 {}
+L 4 1185 -810 1185 -770 {}
+L 4 1175 -760 1185 -770 {}
+L 4 1135 -760 1175 -760 {}
+L 4 1210 -825 1255 -825 {}
+L 4 1210 -825 1210 -720 {}
+L 4 1210 -720 1255 -720 {}
+L 4 1210 -780 1240 -780 {}
+L 4 1275 -720 1280 -720 {}
+L 4 1280 -720 1340 -825 {}
+L 4 1340 -825 1345 -825 {}
+L 4 1275 -825 1280 -825 {}
+L 4 1280 -825 1340 -720 {}
+L 4 1340 -720 1345 -720 {}
+L 7 1470 -140 1520 -190 {}
+L 7 1470 -140 1530 -110 {}
+L 7 700 -60 770 -60 {}
+L 7 770 -180 770 -60 {}
+L 7 770 -180 900 -180 {}
+L 7 900 -180 900 -60 {}
+L 7 900 -60 1010 -60 {}
+L 12 700 -90 1000 -90 {}
+L 15 700 -60 1000 -180 {}
+L 21 700 -140 1000 -140 {}
+A 7 1475.27027027027 -143.7837837837837 64.31708453466086 45.93640038566023 282.3772319264831 {}
+A 7 1525 -145 7.071067811865476 315 360 {}
+A 7 1555 -145 7.071067811865476 315 360 {}
+A 7 1585 -145 7.071067811865476 315 360 {}
+A 7 1475 -185 7.071067811865476 315 360 {}
 T {01_dc_transfer_vos_sweep
 
 02_op_and_prebuffer_ac_gain
@@ -148,7 +162,7 @@ T {01_dc_transfer_vos_sweep
 
 14_post_layout_pex_verification
 
-} 70 -510 0 0 0.25 0.25 {}
+} 0 -490 0 0 0.25 0.25 {}
 T {15_transistor_intrinsic_speed_ft_gmid
 
 16_prebuffer_ac_bandwidth_slew_rate
@@ -173,27 +187,33 @@ T {15_transistor_intrinsic_speed_ft_gmid
 
 26_input_leakage_and_cin
 
-27_combined_pvt_mc_worst_case_yield} 1030 -500 0 0 0.25 0.25 {}
-T {post_layout} 620 -860 0 0 0.4 0.4 {}
-T {Please enable those 
-just in Sim 12;13;27} 670 -340 0 0 0.5 0.5 {}
-N 690 -650 690 -620 {lab=ibias
+27_combined_pvt_mc_worst_case_yield} 1620 -480 0 0 0.25 0.25 {}
+T {post_layout} 850 -490 0 0 0.4 0.4 {}
+T {Please enable this one 
+just in Sim 12, 13, 27} 1060 -630 0 0 0.5 0.5 {}
+T {Use this command 
+just for Sim 12, 13, 27} 10 -590 0 0 0.5 0.5 {}
+T {vh} 1000 -150 0 0 0.25 0.25 {}
+T {vl} 1000 -100 0 0 0.25 0.25 {}
+T {vin} 1000 -190 0 0 0.25 0.25 {}
+T {vout} 900 -190 0 0 0.25 0.25 {}
+N 920 -280 920 -250 {lab=ibias
 }
-N 570 -730 590 -730 {lab=vh
+N 800 -360 820 -360 {lab=vh
 }
-N 590 -700 610 -700 {lab=vin
+N 820 -330 840 -330 {lab=vin
 }
-N 570 -670 590 -670 {lab=vl
+N 800 -300 820 -300 {lab=vl
 }
-N 670 -790 670 -760 {lab=vdd
+N 900 -420 900 -390 {lab=vdd
 }
-N 690 -780 690 -750 {lab=en
+N 920 -410 920 -380 {lab=en
 }
-N 770 -700 780 -700 {lab=vout
+N 1000 -330 1010 -330 {lab=vout
 }
-N 670 -640 670 -610 {lab=vss
+N 900 -270 900 -240 {lab=vss
 }
-C {code.sym} -10 -920 0 0 {name=1 only_toplevel=false value="
+C {code.sym} 230 -480 0 0 {name=1 only_toplevel=false value="
 Vin vin 0 dc \{vcm\}
 .control
 save all
@@ -208,32 +228,8 @@ set hcopydevtype=svg
 hardcopy ../plots/@name\\\\.svg v(vin) v(vout) v(vh) v(vl) title "01_dc_transfer_vos_sweep"
 .endc
 "
-spice_ignore=true}
-C {code.sym} 320 -1080 0 0 {name=params only_toplevel=false value="
-.param vdd=1.2 vss=0 vcm=0.6 vrise=0.3
-.param vh=\{vcm+vrise\} vl=\{vcm-vrise\}
-.param ibias=1u en=1.2 cload=100f rload=1G
-.param fin=10k vamp=0.6 tnom=27
-.param ac_vdd=0 ac_vss=0
-.temp \{tnom\}
-.option method=gear
-.option savecurrents
-.option filetype=ascii
-.option color0=white
-.option color1=black
-.option hcopydevtype=svg
-Vdd vdd 0 dc \{vdd\} ac \{ac_vdd\}
-Vvh vh 0 dc \{vh\}
-Cload vout 0 \{cload\}
-Rload vout vss \{rload\}
-Vvl vl 0 dc \{vl\}
-Ibias vdd ibias dc \{ibias\}
-Vss vss 0 dc \{vss\} ac \{ac_vss\}
-Ven en 0 dc \{en\}
-"
-
 }
-C {code.sym} 90 -920 0 0 {name=2 only_toplevel=false value="
+C {code.sym} 330 -480 0 0 {name=2 only_toplevel=false value="
 Vin vin 0 dc \{vl\} ac 1
 .control
 save all
@@ -250,8 +246,8 @@ set hcopydevtype=svg
 hardcopy ../plots/@name\\\\.svg av_db title "02_op_and_prebuffer_ac_gain"
 .endc
 "
-spice_ignore=true}
-C {code.sym} 190 -920 0 0 {name=3 only_toplevel=false value="
+}
+C {code.sym} 430 -480 0 0 {name=3 only_toplevel=false value="
 Vin vin 0 dc \{vcm\}
 .control
 save all
@@ -275,8 +271,8 @@ set hcopydevtype=svg
 hardcopy ../plots/@name\\\\.svg v(vin) v(vout) v(vl) v(vh) title "03_input_common_mode_range"
 .endc
 "
-spice_ignore=true}
-C {code.sym} 290 -920 0 0 {name=4 only_toplevel=false value="
+}
+C {code.sym} 530 -480 0 0 {name=4 only_toplevel=false value="
 Vin vin 0 dc \{vcm\}
 .control
 save all
@@ -304,8 +300,8 @@ hardcopy ../plots/@name\\\\.svg v(vin) v(vout) v(vl) title "04_dc_cmrr_sweep"
 .endc
 
 "
-spice_ignore=true}
-C {code.sym} 390 -920 0 0 {name=5 only_toplevel=false value="
+}
+C {code.sym} 630 -480 0 0 {name=5 only_toplevel=false value="
 
 Vin vin 0 dc \{vcm\}
 .control
@@ -333,8 +329,8 @@ hardcopy ../plots/@name\\\\.svg vout_min v(vout) title "05_dc_psrr_sweep"
 .endc
 
 "
-spice_ignore=true}
-C {code.sym} -10 -780 0 0 {name=6 only_toplevel=false value="
+}
+C {code.sym} 230 -340 0 0 {name=6 only_toplevel=false value="
 Vin vin 0 dc \{vcm\}
 .control
 save all
@@ -349,8 +345,8 @@ hardcopy ../plots/@name\\\\.svg v(vin) v(vout) title "06_output_logic_voh_vol"
 .endc
 
 "
-spice_ignore=true}
-C {code.sym} 90 -780 0 0 {name=7 only_toplevel=false value="
+}
+C {code.sym} 330 -340 0 0 {name=7 only_toplevel=false value="
 Vin vin 0 pulse(0.29 0.31 2u 1n 1n 20u 40u)
 .control
 save all
@@ -365,8 +361,8 @@ hardcopy ../plots/@name\\\\.svg v(vin) v(vout) title "07_propagation_delay_overd
 .endc
 
 "
-spice_ignore=true}
-C {code.sym} 190 -780 0 0 {name=8 only_toplevel=false value="
+}
+C {code.sym} 430 -340 0 0 {name=8 only_toplevel=false value="
 
 Vin vin 0 pulse(0.29 0.31 2u 1n 1n 5u 10u)
 .control
@@ -382,8 +378,8 @@ hardcopy ../plots/@name\\\\.svg v(vout) title "08_output_rise_fall_time"
 .endc
 
 "
-spice_ignore=true}
-C {code.sym} 290 -780 0 0 {name=9 only_toplevel=false value="
+}
+C {code.sym} 530 -340 0 0 {name=9 only_toplevel=false value="
 
 Vin vin 0 pwl(0 0.2 50u 0.4 100u 0.2)
 .control
@@ -402,8 +398,8 @@ hardcopy ../plots/@name\\\\.svg v(vout) vs v(vin) title "09_hysteresis_ramp_swee
 .endc
 
 "
-spice_ignore=true}
-C {code.sym} 390 -780 0 0 {name=10 only_toplevel=false value="
+}
+C {code.sym} 630 -340 0 0 {name=10 only_toplevel=false value="
 
 Vin vin 0 dc \{vcm\}
 .control
@@ -421,8 +417,8 @@ set hcopydevtype=svg
 hardcopy ../plots/@name\\\\.svg pstat_vin title "10_static_power_quiescent_current"
 .endc
 "
-spice_ignore=true}
-C {code.sym} -10 -640 0 0 {name=11 only_toplevel=false value="
+}
+C {code.sym} 230 -200 0 0 {name=11 only_toplevel=false value="
 
 Vin vin 0 pulse(0.25 0.35 1u 1n 1n 4u 8u)
 .control
@@ -438,8 +434,8 @@ set hcopydevtype=svg
 hardcopy ../plots/@name\\\\.svg pinst v(vout) title "11_dynamic_switching_energy"
 .endc
 "
-spice_ignore=true}
-C {code.sym} 290 -640 0 0 {name=14 only_toplevel=false value="
+}
+C {code.sym} 530 -200 0 0 {name=14 only_toplevel=false value="
 
 Vin vin 0 pulse(0.29 0.31 1u 1n 1n 5u 10u)
 .control
@@ -464,8 +460,8 @@ print pstat_pex vth_l_pex vth_h_pex \{$p_tr\}.tplh_pex \{$p_tr\}.tphl_pex \{$p_t
 .endc
 
 "
-spice_ignore=true}
-C {code.sym} 840 -920 0 0 {name=15 only_toplevel=false value="
+}
+C {code.sym} 1080 -480 0 0 {name=15 only_toplevel=false value="
 Vin vin 0 dc \{vl\}
 .control
 save all @n.x1.x58.nsg13_lv_nmos[gm] @n.x1.x58.nsg13_lv_nmos[ids] @n.x1.x58.nsg13_lv_nmos[cgg] @n.x1.x58.nsg13_lv_nmos[vds] @n.x1.x58.nsg13_lv_nmos[vth] @n.x1.x58.nsg13_lv_nmos[gds]
@@ -492,8 +488,8 @@ set hcopydevtype=svg
 hardcopy ../plots/15.svg ft_sw title "15_transistor_intrinsic_speed_ft_gmid"
 .endc
 "
-spice_ignore=true}
-C {code.sym} 940 -920.9842734775889 0 0 {name=16 only_toplevel=false value="
+}
+C {code.sym} 1180 -480.9842734775889 0 0 {name=16 only_toplevel=false value="
 
 *Vin vin 0 dc \{vl\} ac 1 pulse(0.25 0.35 20n 100p 100p 100n 200n)
 Vin vin 0 dc \{vl\} ac 1 pulse(0.25 0.35 1u 1n 1n 5u 10u)
@@ -522,8 +518,8 @@ set hcopydevtype=svg
 hardcopy ../plots/@name\\\\.svg v(x1.wind_comp_0.comparator_1.sg13cmos5l_inv_16_0.a) v(vin) title "16_prebuffer_ac_bandwidth_slew_rate"
 .endc
 "
-spice_ignore=true}
-C {code.sym} 1040 -920 0 0 {name=17 only_toplevel=false value="
+}
+C {code.sym} 1280 -480 0 0 {name=17 only_toplevel=false value="
 Vin vin 0 sin(\{vl\} 0.05 \{fin\})
 .control
 save all
@@ -550,8 +546,8 @@ hardcopy ../plots/@name\\\\.svg v(vin) v(vout) title "17_max_toggle_freq_cl_swee
 .endc
 
 "
-spice_ignore=true}
-C {code.sym} 1140 -920 0 0 {name=18 only_toplevel=false value="
+}
+C {code.sym} 1380 -480 0 0 {name=18 only_toplevel=false value="
 
 Vin vin 0 dc \{vl\} ac 1
 .control
@@ -567,8 +563,8 @@ set hcopydevtype=svg
 hardcopy ../plots/@name\\\\.svg inoise_spectrum title "18_input_referred_noise"
 .endc
 "
-spice_ignore=true}
-C {code.sym} 1240 -920 0 0 {name=19 only_toplevel=false value="
+}
+C {code.sym} 1480 -480 0 0 {name=19 only_toplevel=false value="
 
 Vin vin_src 0 pulse(0.25 0.35 1u 1n 1n 5u 10u)
 Rsrc vin_src vin 10k
@@ -585,8 +581,8 @@ set hcopydevtype=svg
 hardcopy ../plots/@name\\\\.svg vkick v(vout) title "19_transient_kickback_noise"
 .endc
 "
-spice_ignore=true}
-C {code.sym} 840 -780 0 0 {name=20 only_toplevel=false value="
+}
+C {code.sym} 1080 -340 0 0 {name=20 only_toplevel=false value="
 Vin vin 0 dc \{vl\} ac 1
 .control
 save all
@@ -618,8 +614,8 @@ set hcopydevtype=svg
 hardcopy ../plots/@name\\\\.svg psrr_db cmrr_f title "20_ac_frequency_psrr_cmrr"
 .endc
 "
-spice_ignore=true}
-C {code.sym} 940 -780 0 0 {name=21 only_toplevel=false value="
+}
+C {code.sym} 1180 -340 0 0 {name=21 only_toplevel=false value="
 Vin vin 0 pulse(0 0.31 1u 1n 1n 8u 16u)
 .control
 save all
@@ -632,8 +628,8 @@ set hcopydevtype=svg
 hardcopy ../plots/@name\\\\.svg v(vin) v(vout) title "21_overdrive_recovery_time"
 .endc
 "
-spice_ignore=true}
-C {code.sym} 1040 -780 0 0 {name=22 only_toplevel=false value="
+}
+C {code.sym} 1280 -340 0 0 {name=22 only_toplevel=false value="
 
 Vin vin 0 pwl(0 0.4 50u 0.8)
 .control
@@ -653,8 +649,8 @@ set hcopydevtype=svg
 hardcopy ../plots/@name\\\\.svg v(vin) v(vout) v(vl) v(vh) title "22_min_window_width_boundary_glitch"
 .endc
 "
-spice_ignore=true}
-C {code.sym} 1140 -780 0 0 {name=23 only_toplevel=false value="
+}
+C {code.sym} 1380 -340 0 0 {name=23 only_toplevel=false value="
 
 Vin vin 0 dc \{vcm\}
 .control
@@ -670,8 +666,8 @@ set hcopydevtype=svg
 hardcopy ../plots/@name\\\\.svg v(vdd) v(vout) title "23_power_up_supply_ramp_startup"
 .endc
 "
-spice_ignore=true}
-C {code.sym} 1240 -780 0 0 {name=24 only_toplevel=false value="
+}
+C {code.sym} 1480 -340 0 0 {name=24 only_toplevel=false value="
 Vin vin 0 dc \{vcm\}
 .control
 save all
@@ -690,8 +686,8 @@ set hcopydevtype=svg
 hardcopy ../plots/24.svg v(en) v(vout) title "24_enable_disable_wakeup_leakage"
 .endc
 "
-spice_ignore=true}
-C {code.sym} 840 -640 0 0 {name=25 only_toplevel=false value="
+}
+C {code.sym} 1080 -200 0 0 {name=25 only_toplevel=false value="
 
 Vin vin 0 pulse(0.29 0.31 1u 1n 1n 4u 8u)
 .control
@@ -714,8 +710,8 @@ set hcopydevtype=svg
 hardcopy ../plots/@name\\\\.svg v(vin) v(vout) title "25_bias_current_sensitivity_sweep"
 .endc
 "
-spice_ignore=true}
-C {code.sym} 940 -640 0 0 {name=26 only_toplevel=false value="
+}
+C {code.sym} 1180 -200 0 0 {name=26 only_toplevel=false value="
 
 Vin vin 0 dc \{vcm\} ac 1
 .control
@@ -733,13 +729,14 @@ set hcopydevtype=svg
 hardcopy ../plots/@name\\\\.svg cin title "26_input_leakage_and_cin"
 .endc
 "
-spice_ignore=true}
-C {devices/title.sym} 160 -30 0 0 {name=l1 author="Copyright 2025 IHP PDK Authors"}
-C {devices/launcher.sym} 590 -510 0 0 {name=h3
+}
+C {devices/title.sym} 160 -30 0 0 {name=l1 author="Copyright 2025 IHP PDK Authors"
+}
+C {devices/launcher.sym} 70 -660 0 0 {name=h3
 descr="OP annotate" 
 tclcommand="xschem annotate_op"
 }
-C {launcher.sym} 590 -540 0 0 {name=h5
+C {launcher.sym} 70 -700 0 0 {name=h5
 descr=SimulateNGSPICE
 tclcommand="
 # Setup the default simulation commands if not already set up
@@ -764,7 +761,7 @@ write_data [save_params] $netlist_dir/[file rootname [file tail [xschem get curr
 xschem netlist
 simulate
 "}
-C {simulator_commands.sym} 930 -1080 0 0 {
+C {simulator_commands.sym} 730 -640 0 0 {
 name=Libs_Ngspice
 simulator=ngspice
 only_toplevel=false
@@ -776,22 +773,22 @@ value="
 .lib cornerRES.lib res_typ
 .lib cornerDIO.lib dio_tt
 "
-      spice_ignore=true}
-C {lab_wire.sym} 670 -790 0 0 {name=p1 lab=vdd
+      }
+C {lab_wire.sym} 900 -420 0 0 {name=p1 lab=vdd
 }
-C {lab_wire.sym} 570 -730 0 0 {name=p2 lab=vh
+C {lab_wire.sym} 800 -360 0 0 {name=p2 lab=vh
 }
-C {lab_wire.sym} 780 -700 0 1 {name=p3 lab=vout
+C {lab_wire.sym} 1010 -330 0 1 {name=p3 lab=vout
 }
-C {lab_wire.sym} 590 -700 0 0 {name=p4 lab=vin
+C {lab_wire.sym} 820 -330 0 0 {name=p4 lab=vin
 }
-C {lab_wire.sym} 570 -670 0 0 {name=p5 lab=vl
+C {lab_wire.sym} 800 -300 0 0 {name=p5 lab=vl
 }
-C {lab_wire.sym} 690 -620 0 1 {name=p6 lab=ibias
+C {lab_wire.sym} 920 -250 0 1 {name=p6 lab=ibias
 }
-C {lab_wire.sym} 690 -780 0 1 {name=p8 lab=en
+C {lab_wire.sym} 920 -410 0 1 {name=p8 lab=en
 }
-C {devices/code.sym} 440 -1080 0 0 {name=MODEL_post_layout
+C {devices/code.sym} 480 -650 0 0 {name=MODEL_post_layout
 only_toplevel=false
 schname="tcleval([file rootname [file tail [xschem get schname]]])"
 format="tcleval( @value )"
@@ -807,11 +804,11 @@ write @schname\\\\.raw
 
 place=header
 }
-C {wind_comp/slot_4.sym} 670 -700 0 0 {name=X1
+C {wind_comp/slot_4.sym} 900 -330 0 0 {name=X1
 }
-C {lab_wire.sym} 670 -610 0 0 {name=p7 lab=vss
+C {lab_wire.sym} 900 -240 0 0 {name=p7 lab=vss
 }
-C {launcher.sym} 590 -475 0 0 {name=h1
+C {launcher.sym} 70 -605 0 0 {name=h1
 descr=SimulatePARALLEL
 tclcommand="
 set_sim_defaults
@@ -826,63 +823,318 @@ set tb_path $netlist_dir/[file tail [xschem get current_name]]
 exec python3 /foss/designs/skills/sg13cmos5l_Wind_Comp/testbenches/ngspice_parallel_mc.py $tb_path &
 "
 spice_ignore=true}
-C {code.sym} 80 -640 0 0 {name=12
+C {code.sym} 330 -200 0 0 {name=12
 only_toplevel=false
 value="
-**nr_workers=8
 **nr_mc_sims=1
+**nr_workers=8
 **pvt_process = mos_tt, mos_ss, mos_ff, mos_sf, mos_fs
 **pvt_temp = -40, 27, 125
 **pvt_vdd = 1.08, 1.2, 1.32
-
 **results_plot_begin
 **vth_l [V]
 **vth_h [V]
 **vos_l [V], <-20m, >20m
 **vos_h [V], <-20m, >20m
 **win_w [V]
+**voh [V], <0.98
+**vol [V], >0.1
 **pstat [W], >30u
+**avdc_db [dB], <30
+**psrr_1k [dB], <35
+**cmrr_1k [dB], <45
+**tplh [s], >20n
+**tphl [s], >20n
+**trise [s], >3n
+**tfall [s], >3n
 **results_plot_end
+Vin vin_dc_node 0 dc \{vcm\} ac 0
+Vtran vin vin_dc_node dc 0 ac 0 pulse(0 0.06 1u 1n 1n 5u 10u)
+.control
+save v(vin) v(vout) v(vdd) v(vl) v(vh) i(vdd) v(x1.wind_comp_0.comparator_1.sg13cmos5l_inv_16_0.a)
+op
+let vdd_op = v(vdd)
+let vmid_op = v(vdd) / 2
+let vl_op = v(vl)
+let vh_op = v(vh)
+let vcm_op = v(vin)
+let v10_op = 0.1 * v(vdd)
+let v90_op = 0.9 * v(vdd)
+let pstat_op = -i(vdd) * v(vdd)
+set vdd_val = $&vdd_op
+set vmid_val = $&vmid_op
+set vl_val = $&vl_op
+set vh_val = $&vh_op
+set vcm_val = $&vcm_op
+set v10_val = $&v10_op
+set v90_val = $&v90_op
+set pstat_val = $&pstat_op
+dc Vin 0 $vdd_val 5m
+meas dc vth_l WHEN v(vout)=$vmid_val RISE=1
+meas dc vth_h WHEN v(vout)=$vmid_val FALL=1
+meas dc voh MAX v(vout)
+meas dc vol MIN v(vout)
+set vth_l_val = $&vth_l
+set vth_h_val = $&vth_h
+set voh_val = $&voh
+set vol_val = $&vol
+let v_lo = $vth_l_val - 0.03
+let v_hi = $vth_l_val + 0.03
+set v_lo_val = $&v_lo
+set v_hi_val = $&v_hi
+dc Vin $v_lo_val $v_hi_val 200u
+meas dc vth_l_fine WHEN v(vout)=$vmid_val RISE=1
+set vth_l_val = $&vth_l_fine
+meas dc vin_ac WHEN v(x1.wind_comp_0.comparator_1.sg13cmos5l_inv_16_0.a)=$vmid_val CROSS=1
+set vin_ac_val = $&vin_ac
+let vh_lo = $vth_h_val - 0.012
+let vh_hi = $vth_h_val + 0.012
+set vh_lo_val = $&vh_lo
+set vh_hi_val = $&vh_hi
+dc Vin $vh_lo_val $vh_hi_val 200u
+meas dc vth_h_fine WHEN v(vout)=$vmid_val FALL=1
+set vth_h_val = $&vth_h_fine
+let vos_l_f = $vth_l_val - $vl_val
+let vos_h_f = $vth_h_val - $vh_val
+let win_w_f = $vth_h_val - $vth_l_val
+set vos_l_val = $&vos_l_f
+set vos_h_val = $&vos_h_f
+set win_w_val = $&win_w_f
+alter @vin[dc] = $vin_ac_val
+alter @vin[acmag] = 1
+alter @vdd[acmag] = 0
+alter @vvl[acmag] = 0
+ac lin 2 1k 2k
+let adm = mag(v(x1.wind_comp_0.comparator_1.sg13cmos5l_inv_16_0.a))
+let adm_1k = adm[0]
+let avdc_db = 20 * log10(adm_1k + 1e-15)
+set adm_1k_val = $&adm_1k
+set avdc_db_val = $&avdc_db
+alter @vin[acmag] = 0
+alter @vdd[acmag] = 1
+alter @vvl[acmag] = 0
+ac lin 2 1k 2k
+let avdd = mag(v(x1.wind_comp_0.comparator_1.sg13cmos5l_inv_16_0.a))
+let avdd_1k = avdd[0]
+let psrr_1k = 20 * log10(($adm_1k_val + 1e-15) / (avdd_1k + 1e-15))
+set psrr_1k_val = $&psrr_1k
+alter @vin[acmag] = 1
+alter @vdd[acmag] = 0
+alter @vvl[acmag] = 1
+ac lin 2 1k 2k
+let acm = mag(v(x1.wind_comp_0.comparator_1.sg13cmos5l_inv_16_0.a))
+let acm_1k = acm[0]
+let cmrr_1k = 20 * log10(($adm_1k_val + 1e-15) / (acm_1k + 1e-15))
+set cmrr_1k_val = $&cmrr_1k
+alter @vin[acmag] = 0
+alter @vdd[acmag] = 0
+alter @vvl[acmag] = 0
+alter @vin[dc] = 0.27
+tran 2n 10u
+meas tran tplh TRIG v(vin) VAL=0.3 RISE=1 TARG v(vout) VAL=$vmid_val RISE=1
+meas tran tphl TRIG v(vin) VAL=0.3 FALL=1 TARG v(vout) VAL=$vmid_val FALL=1
+meas tran trise TRIG v(vout) VAL=$v10_val RISE=1 TARG v(vout) VAL=$v90_val RISE=1
+meas tran tfall TRIG v(vout) VAL=$v90_val FALL=1 TARG v(vout) VAL=$v10_val FALL=1
+alter @vin[dc] = $vcm_val
+let vth_l = $vth_l_val
+let vth_h = $vth_h_val
+let vos_l = $vos_l_val
+let vos_h = $vos_h_val
+let win_w = $win_w_val
+let voh = $voh_val
+let vol = $vol_val
+let pstat = $pstat_val
+let avdc_db = $avdc_db_val
+let psrr_1k = $psrr_1k_val
+let cmrr_1k = $cmrr_1k_val
+echo results_save_begin
+print vth_l
+print vth_h
+print vos_l
+print vos_h
+print win_w
+print voh
+print vol
+print pstat
+print avdc_db
+print psrr_1k
+print cmrr_1k
+print tplh
+print tphl
+print trise
+print tfall
+echo results_save_end
+.endc
 "
-spice_ignore=true}
-C {code.sym} 180 -640 0 0 {name=13
+}
+C {code.sym} 430 -200 0 0 {name=13
 only_toplevel=false
 value="
-**nr_workers=8
 **nr_mc_sims=200
+**nr_workers=8
 **pvt_process = mos_tt_stat
 **pvt_temp = 27
 **pvt_vdd = 1.2
-
 **results_plot_begin
 **vth_l [V]
 **vth_h [V]
 **vos_l [V], <-20m, >20m
 **vos_h [V], <-20m, >20m
 **win_w [V]
+**voh [V], <0.98
+**vol [V], >0.1
 **pstat [W], >30u
 **results_plot_end
+Vin vin 0 dc \{vcm\}
+.control
+save v(vin) v(vout) v(vdd) v(vl) v(vh) i(vdd)
+op
+let vdd_op = v(vdd)
+let vmid_op = v(vdd) / 2
+let vl_op = v(vl)
+let vh_op = v(vh)
+let vcm_op = v(vin)
+let pstat_op = -i(vdd) * v(vdd)
+set vdd_val = $&vdd_op
+set vmid_val = $&vmid_op
+set vl_val = $&vl_op
+set vh_val = $&vh_op
+set vcm_val = $&vcm_op
+set pstat_val = $&pstat_op
+dc Vin 0 $vdd_val 5m
+meas dc vth_l WHEN v(vout)=$vmid_val RISE=1
+meas dc vth_h WHEN v(vout)=$vmid_val FALL=1
+meas dc voh MAX v(vout)
+meas dc vol MIN v(vout)
+set vth_l_val = $&vth_l
+set vth_h_val = $&vth_h
+set voh_val = $&voh
+set vol_val = $&vol
+let v_lo = $vth_l_val - 0.015
+let v_hi = $vth_l_val + 0.015
+set v_lo_val = $&v_lo
+set v_hi_val = $&v_hi
+dc Vin $v_lo_val $v_hi_val 200u
+meas dc vth_l_fine WHEN v(vout)=$vmid_val RISE=1
+set vth_l_val = $&vth_l_fine
+let vh_lo = $vth_h_val - 0.012
+let vh_hi = $vth_h_val + 0.012
+set vh_lo_val = $&vh_lo
+set vh_hi_val = $&vh_hi
+dc Vin $vh_lo_val $vh_hi_val 200u
+meas dc vth_h_fine WHEN v(vout)=$vmid_val FALL=1
+set vth_h_val = $&vth_h_fine
+let vos_l_f = $vth_l_val - $vl_val
+let vos_h_f = $vth_h_val - $vh_val
+let win_w_f = $vth_h_val - $vth_l_val
+set vos_l_val = $&vos_l_f
+set vos_h_val = $&vos_h_f
+set win_w_val = $&win_w_f
+let vth_l = $vth_l_val
+let vth_h = $vth_h_val
+let vos_l = $vos_l_val
+let vos_h = $vos_h_val
+let win_w = $win_w_val
+let voh = $voh_val
+let vol = $vol_val
+let pstat = $pstat_val
+echo results_save_begin
+print vth_l
+print vth_h
+print vos_l
+print vos_h
+print win_w
+print voh
+print vol
+print pstat
+echo results_save_end
+.endc
 "
 }
-C {code.sym} 1040 -640 0 0 {name=27 Only_toplevel=false
+C {code.sym} 1280 -200 0 0 {name=27 Only_toplevel=false
 value="
-**nr_workers=8
 **nr_mc_sims=50
+**nr_workers=8
 **pvt_process = mos_tt_stat
 **pvt_temp = -40, 27, 125
 **pvt_vdd = 1.08, 1.2, 1.32
-
 **results_plot_begin
 **vth_l [V]
 **vth_h [V]
 **vos_l [V], <-20m, >20m
 **vos_h [V], <-20m, >20m
 **win_w [V]
+**voh [V], <0.98
+**vol [V], >0.1
 **pstat [W], >30u
 **results_plot_end
+Vin vin 0 dc \{vcm\}
+.control
+save v(vin) v(vout) v(vdd) v(vl) v(vh) i(vdd)
+op
+let vdd_op = v(vdd)
+let vmid_op = v(vdd) / 2
+let vl_op = v(vl)
+let vh_op = v(vh)
+let vcm_op = v(vin)
+let pstat_op = -i(vdd) * v(vdd)
+set vdd_val = $&vdd_op
+set vmid_val = $&vmid_op
+set vl_val = $&vl_op
+set vh_val = $&vh_op
+set vcm_val = $&vcm_op
+set pstat_val = $&pstat_op
+dc Vin 0 $vdd_val 5m
+meas dc vth_l WHEN v(vout)=$vmid_val RISE=1
+meas dc vth_h WHEN v(vout)=$vmid_val FALL=1
+meas dc voh MAX v(vout)
+meas dc vol MIN v(vout)
+set vth_l_val = $&vth_l
+set vth_h_val = $&vth_h
+set voh_val = $&voh
+set vol_val = $&vol
+let v_lo = $vth_l_val - 0.015
+let v_hi = $vth_l_val + 0.015
+set v_lo_val = $&v_lo
+set v_hi_val = $&v_hi
+dc Vin $v_lo_val $v_hi_val 200u
+meas dc vth_l_fine WHEN v(vout)=$vmid_val RISE=1
+set vth_l_val = $&vth_l_fine
+let vh_lo = $vth_h_val - 0.012
+let vh_hi = $vth_h_val + 0.012
+set vh_lo_val = $&vh_lo
+set vh_hi_val = $&vh_hi
+dc Vin $vh_lo_val $vh_hi_val 200u
+meas dc vth_h_fine WHEN v(vout)=$vmid_val FALL=1
+set vth_h_val = $&vth_h_fine
+let vos_l_f = $vth_l_val - $vl_val
+let vos_h_f = $vth_h_val - $vh_val
+let win_w_f = $vth_h_val - $vth_l_val
+set vos_l_val = $&vos_l_f
+set vos_h_val = $&vos_h_f
+set win_w_val = $&win_w_f
+let vth_l = $vth_l_val
+let vth_h = $vth_h_val
+let vos_l = $vos_l_val
+let vos_h = $vos_h_val
+let win_w = $win_w_val
+let voh = $voh_val
+let vol = $vol_val
+let pstat = $pstat_val
+echo results_save_begin
+print vth_l
+print vth_h
+print vos_l
+print vos_h
+print win_w
+print voh
+print vol
+print pstat
+echo results_save_end
+.endc
 "
-spice_ignore=true}
-C {simulator_commands.sym} 540 -360 0 0 {
+}
+C {simulator_commands.sym} 930 -640 0 0 {
 name=Libs_Ngspice_Mismatch
 simulator=ngspice
 only_toplevel=false
@@ -895,40 +1147,27 @@ value="
 .lib cornerDIO.lib dio_tt
 "
       }
-C {code.sym} 420 -360 0 0 {name=MC_SETTINGS
-only_toplevel=false
-value="
-Vin vin 0 dc \{vcm\}
-.control
-save v(vin) v(vout) v(vdd) v(vl) v(vh) i(vdd)
-op
-let pstat = -i(Vdd) * v(vdd)
-let vdd_op = v(vdd)
-let vmid_op = v(vdd) / 2
-let vl_op = v(vl)
-let vh_op = v(vh)
-set pstat_val = $&pstat
-set vdd_val = $&vdd_op
-set vmid_val = $&vmid_op
-set vl_val = $&vl_op
-set vh_val = $&vh_op
-
-dc Vin 0 $vdd_val 2m
-meas dc vth_l WHEN v(vout)=$vmid_val RISE=1
-meas dc vth_h WHEN v(vout)=$vmid_val FALL=1
-let vos_l = vth_l - $vl_val
-let vos_h = vth_h - $vh_val
-let win_w = vth_h - vth_l
-
-echo results_save_begin
-echo vth_l = $&vth_l
-echo vth_h = $&vth_h
-echo vos_l = $&vos_l
-echo vos_h = $&vos_h
-echo win_w = $&win_w
-echo pstat = $pstat_val
-echo results_save_end
-.endc
+C {code.sym} 340 -650 0 0 {name=params only_toplevel=false value="
+.param vdd=1.2 vss=0 vcm=0.6 vrise=0.3
+.param vh=\{vcm+vrise\} vl=\{vcm-vrise\}
+.param ibias=1u en=1.2 cload=100f rload=1G
+.param fin=10k vamp=0.6 tnom=27
+.param ac_vdd=0 ac_vss=0
+.temp \{tnom\}
+.option method=gear
+.option savecurrents
+.option filetype=ascii
+.option color0=white
+.option color1=black
+.option hcopydevtype=svg
+Vdd vdd 0 dc \{vdd\} ac \{ac_vdd\}
+Vvh vh 0 dc \{vh\}
+Cload vout 0 \{cload\}
+Rload vout vss \{rload\}
+Vvl vl 0 dc \{vl\} ac 0
+Ibias vdd ibias dc \{ibias\}
+Vss vss 0 dc \{vss\} ac \{ac_vss\}
+Ven en 0 dc \{en\}
 "
 
 }

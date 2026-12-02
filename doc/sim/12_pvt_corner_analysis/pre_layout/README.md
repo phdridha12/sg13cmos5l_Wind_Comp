@@ -1,362 +1,83 @@
-# 12_pvt_corner_analysis
+# 12_pvt_corner_analysis — Pre-Layout Schematic Verification (`wind_comp_tb`)
 
-**PVT Corner Analysis (Process, Supply, Temperature)**
+**PVT Corner Analysis (Process, Supply, Temperature — All-in-One 15 Metrics)**
 
 | Field | Value |
 | :--- | :--- |
-| **Project** | `WINCOMP_Verification_Suite` |
-| **Target Block** | `wind_comp` (TOP) |
-| **Suite** | Proposal |
-| **PDK Corner / Conditions** | `mos_tt` |
-| **Hardcopy Target** | `../plots/@name\\.svg` |
-| **Data Export** | `write` |
-| **Overall Status** | `PENDING` |
+| **Design / Block** | `WINCOMP` (`wind_comp` / `comparator` / `sg13g2_and2_2`) |
+| **PDK Target** | IHP SG13CMOS5L (`130 nm`, `1.2 V`) |
+| **Testbench Netlist** | `wind_comp_tb` (Pre-Layout Schematic, `pre_node = xcomp1.x2.net1`) |
+| **Execution Engine** | `ngspice_parallel_mc.py` (`6` workers, `nr_mc_sims = 1`) |
+| **PVT Matrix** | `5` process (`mos_tt, mos_ss, mos_ff, mos_sf, mos_fs`) × `3` temps (`-40, 27, 125 °C`) × `3` supplies (`1.08, 1.2, 1.32 V`) = **45 corners** |
+| **Run Window / Runtime** | `2026-12-01 18:19:03` → `18:25:08` (**`6 min 05 sec`**) |
+| **Simulation Integrity** | **`45 / 45` valid, `0` skipped** |
+| **Overall Pass Rate** | **`0 / 45` (`0.00%`)** strict all-15 · **`31 / 45` (`68.89%`)** pass all non-`tPD` checks |
+| **Overall Status** | `FAIL` |
 
-## 1. Measured Results Metrics
+---
+
+## 1. Measured Results Summary (Studio Table)
 
 | Parameter | Target Spec | Measured Value | Unit | Status |
 | :--- | :--- | :--- | :-: | :-: |
-| `Worst-Case VOS` | ≤ ±20 across PVT | **—** | mV | PENDING |
-| `Worst-Case PSTAT` | ≤ 30 | **—** | µW | PENDING |
+| `VOS (worst vos_l / vos_h)` | `≤ ±20` across 45 PVT corners | **`+22.35 / -5.45 (+0.05 / -0.05 nom)`** | mV | FAIL |
+| `VOH / VOL` | `VOH ≥ 0.98 / VOL ≤ 0.10` | **`1.080 / 0.000018`** | V | PASS |
+| `PSTAT` | `≤ 30` *(Typ @ `1.2 V, 27 °C`)* | **`1027.8 max (12.95 nom)`** | µW | FAIL |
+| `AVDC / PSRR / CMRR` | `≥ 30 / ≥ 35 / ≥ 45` | **`5.24 / 28.77 / 17.37 (57.84 / 74.67 / 63.91 nom)`** | dB | FAIL |
+| `tPD / tR / tF (worst)` | `tPD ≤ 20 / tR,tF ≤ 3` | **`508.5 tplh / 1414.4 tphl / 1.27 tr / 0.73 tf (254 / 373 nom)`** | ns | FAIL |
+| `Pass Rate / Yield` | `100% (45 / 45 corners)` | **`0.00 (0 / 45 all-15; 31 / 45 w/o tPD)`** | % | FAIL |
 
-## 2. Engineering Notes
+---
 
-******
-** ngspice-47 : Circuit level simulation program
-** Compiled with KLU Direct Linear Solver
-** The U. C. Berkeley CAD Group
-** Copyright 1985-1994, Regents of the University of California.
-** Copyright 2001-2026, The ngspice team.
-** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html
-** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html
-** Creation Date: Thu Oct 15 12:58:05 UTC 2026
-******
-||: No such file or directory
+## 2. Full 15-Metric PVT Corner Breakdown
 
-Note: No compatibility mode selected!
+| Metric | Target Limit | Nominal (`mos_tt_27C_1.2V`) | Worst-Case / 45-PVT Range | Pass Count | Verdict |
+| :--- | :--- | :--- | :--- | :-: | :-: |
+| `vth_l` | `≈ 0.300 V` | `0.30005 V` | `0.30005 → 0.32235 V` | `45 / 45` | INFO |
+| `vth_h` | `≈ 0.900 V` | `0.89995 V` | `0.89455 → 0.89995 V` | `45 / 45` | INFO |
+| `vos_l` | `≤ ±20 mV` | `+0.05 mV` | `+0.05 → +22.35 mV` (`mos_ff_125C_1.32V`) | `44 / 45` | FAIL (`1`) |
+| `vos_h` | `≤ ±20 mV` | `-0.05 mV` | `-5.45 mV` (`mos_ff_125C_1.32V`) `→ -0.05 mV` | `45 / 45` | PASS |
+| `win_w` | `≈ 0.600 V` | `0.5999 V` | `0.5722 → 0.5999 V` | `45 / 45` | INFO |
+| `voh` | `≥ 0.98 V` (`VDD − 0.1`) | `1.2000 V` | `1.07999 → 1.32071 V` | `45 / 45` | PASS |
+| `vol` | `≤ 0.10 V` | `-0.03 µV` | `-0.51 µV → +18.32 µV` | `45 / 45` | PASS |
+| `pstat` | `≤ 30 µW` | `12.95 µW` | `8.24 µW → 1027.75 µW` (`mos_ff_125C_1.32V`) | `31 / 45` | FAIL (`14`) |
+| `avdc_db` | `≥ 30 dB` | `57.84 dB` | `5.24 dB` (`mos_ff_125C_1.32V`) `→ 73.62 dB` | `42 / 45` | FAIL (`3`) |
+| `psrr_1k` | `≥ 35 dB` | `74.67 dB` | `28.77 dB` (`mos_ff_125C_1.32V`) `→ 94.69 dB` | `43 / 45` | FAIL (`2`) |
+| `cmrr_1k` | `≥ 45 dB` | `63.91 dB` | `17.37 dB` (`mos_ff_125C_1.32V`) `→ 96.40 dB` | `38 / 45` | FAIL (`7`) |
+| `tplh` | `≤ 20 ns` | `254.1 ns` | `194.0 ns` (`ff, -40°C, 1.08V`) `→ 508.5 ns` (`ff, 125°C, 1.32V`) | `0 / 45` | FAIL (`45`) |
+| `tphl` | `≤ 20 ns` | `373.4 ns` | `22.6 ns` (`ff, 125°C, 1.32V`) `→ 1414.4 ns` (`ss, -40°C, 1.08V`) | `0 / 45` | FAIL (`45`) |
+| `trise` | `≤ 3.0 ns` | `0.37 ns` | `0.28 ns → 1.27 ns` (`mos_ff_125C_1.32V`) | `45 / 45` | PASS |
+| `tfall` | `≤ 3.0 ns` | `0.36 ns` | `0.25 ns → 0.73 ns` (`mos_sf_125C_1.2V`) | `45 / 45` | PASS |
 
+---
 
-Circuit: ** sch_path: /foss/designs/skills/sg13cmos5l_wind_comp/schematic/xschem/wind_comp/wind_comp_tb.sch
+## 3. Engineering Notes & Pre- vs. Post-Layout Comparison
 
-Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+- **Nominal corner (`mos_tt_27C_1.2V`):** Passes **13 of 15** checks cleanly (`VOS = ±0.05 mV`, `PSTAT = 12.95 µW`, `AVDC = 57.84 dB`, `PSRR = 74.67 dB`, `CMRR = 63.91 dB`, `trise/tfall = 0.37/0.36 ns`), failing only `tplh/tphl` (`254.1 / 373.4 ns` vs `≤ 20 ns`).
+- **Root cause of `tPD > 20 ns`:** Even before layout extraction, `final_stage_ota` sources microamp tail/mirror current (`XM1/XM7 w=1u l=3u`, `XM2/XM4 w=0.15u l=3u`) directly into `x3` (`sg13g2_inv_16`: `W_n = 11.84 µm`, `W_p = 17.92 µm`) alongside long-channel signal devices (`decision_circuit XM2/XM3 l = 10 µm`). Layout parasitics in PEX (`sim_12_all_in_one`) add a further `+62% tplh` (`412.2 ns`) and `+44% tphl` (`538.9 ns`).
+- **High-`T` / High-`VDD` limits:** `PSTAT` fails globally on `14` hot / `1.32 V` / `FF` corners (worst `1.03 mW` at `mos_ff_125C_1.32V`), where `mos_ff_125C_1.32V` also exceeds `20 mV` offset (`+22.35 mV`) and drops `AVDC`/`PSRR`/`CMRR` (`5.24 / 28.77 / 17.37 dB`). At the datasheet `1.2 V, 27 °C` condition, `4 / 5` process corners pass `PSTAT ≤ 30 µW` (`mos_ff_27C_1.2V = 94.15 µW` fails).
 
-Using SPARSE 1.3 as Direct Linear Solver
-Note: Starting dynamic gmin stepping
-Note: Dynamic gmin stepping completed
- Reference value :  0.00000e+00
-No. of Data Rows : 1
-ASCII raw file "wind_comp_tb.raw"
-Reset re-loads circuit ** sch_path: /foss/designs/skills/sg13cmos5l_wind_comp/schematic/xschem/wind_comp/wind_comp_tb.sch
+---
 
-Circuit: ** sch_path: /foss/designs/skills/sg13cmos5l_wind_comp/schematic/xschem/wind_comp/wind_comp_tb.sch
+## 4. Artifacts & Data Files
 
-Doing analysis at TEMP = -40.000000 and TNOM = 27.000000
+- [wind_comp_tb_netlist_snapshot.spice](raw/wind_comp_tb_netlist_snapshot.spice) — Exact netlist executed (`2m` coarse DC + `100u` zoom + `xcomp1.x2.net1` AC + `tran 500p 10u`, `Vvl ... ac 0`)
+- [wind_comp_tb_pvt_summary.csv](raw/wind_comp_tb_pvt_summary.csv) — 45-corner summary CSV
+- [wind_comp_tb_mc_results.csv](raw/wind_comp_tb_mc_results.csv) — Per-run CSV with individual pass/fail flags
+- [wind_comp_tb_failed_rows.csv](raw/wind_comp_tb_failed_rows.csv) — Detailed failure reasons across all 45 rows
 
-Using SPARSE 1.3 as Direct Linear Solver
-Note: Starting dynamic gmin stepping
-Note: Dynamic gmin stepping completed
- Reference value :  0.00000e+00
-No. of Data Rows : 1
-Doing analysis at TEMP = -40.000000 and TNOM = 27.000000
+---
 
-Using SPARSE 1.3 as Direct Linear Solver
-Note: Starting dynamic gmin stepping
-Note: Dynamic gmin stepping completed
- Reference value :  1.08000e+00
-No. of Data Rows : 541
-vth_l               =  3.01000e-01
-vth_h               =  8.99000e-01
-Reset re-loads circuit ** sch_path: /foss/designs/skills/sg13cmos5l_wind_comp/schematic/xschem/wind_comp/wind_comp_tb.sch
+## 5. Result Figures
 
-Circuit: ** sch_path: /foss/designs/skills/sg13cmos5l_wind_comp/schematic/xschem/wind_comp/wind_comp_tb.sch
+### PVT Corner Comparison
+![PVT Comparison](figures/wind_comp_tb_pvt_comparison.svg)
 
-Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+### Pass/Fail Status Matrix
+![PVT Status](figures/wind_comp_tb_status.svg)
 
-Using SPARSE 1.3 as Direct Linear Solver
-Note: Starting dynamic gmin stepping
-Note: Dynamic gmin stepping completed
- Reference value :  0.00000e+00
-No. of Data Rows : 1
-Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+### Metric Histograms
+![PVT Histograms](figures/wind_comp_tb_histograms.svg)
 
-Using SPARSE 1.3 as Direct Linear Solver
-Note: Starting dynamic gmin stepping
-Note: Dynamic gmin stepping completed
- Reference value :  1.07800e+00
-No. of Data Rows : 541
-vth_l               =  3.01000e-01
-vth_h               =  8.99000e-01
-Reset re-loads circuit ** sch_path: /foss/designs/skills/sg13cmos5l_wind_comp/schematic/xschem/wind_comp/wind_comp_tb.sch
-
-Circuit: ** sch_path: /foss/designs/skills/sg13cmos5l_wind_comp/schematic/xschem/wind_comp/wind_comp_tb.sch
-
-Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
-
-Using SPARSE 1.3 as Direct Linear Solver
-Note: Starting dynamic gmin stepping
-Note: Dynamic gmin stepping completed
- Reference value :  0.00000e+00
-No. of Data Rows : 1
-Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
-
-Using SPARSE 1.3 as Direct Linear Solver
-Note: Starting dynamic gmin stepping
-Note: Dynamic gmin stepping completed
- Reference value :  1.04800e+00
-No. of Data Rows : 541
-vth_l               =  3.01000e-01
-vth_h               =  8.99000e-01
-Reset re-loads circuit ** sch_path: /foss/designs/skills/sg13cmos5l_wind_comp/schematic/xschem/wind_comp/wind_comp_tb.sch
-
-Circuit: ** sch_path: /foss/designs/skills/sg13cmos5l_wind_comp/schematic/xschem/wind_comp/wind_comp_tb.sch
-
-Doing analysis at TEMP = -40.000000 and TNOM = 27.000000
-
-Using SPARSE 1.3 as Direct Linear Solver
-Note: Starting dynamic gmin stepping
-Note: Dynamic gmin stepping completed
- Reference value :  0.00000e+00
-No. of Data Rows : 1
-Doing analysis at TEMP = -40.000000 and TNOM = 27.000000
-
-Using SPARSE 1.3 as Direct Linear Solver
-Note: Starting dynamic gmin stepping
-Note: Dynamic gmin stepping completed
-Note: Starting dynamic gmin stepping
-Note: Dynamic gmin stepping completed
- Reference value :  1.20000e+00
-No. of Data Rows : 601
-vth_l               =  3.01000e-01
-vth_h               =  8.99000e-01
-Reset re-loads circuit ** sch_path: /foss/designs/skills/sg13cmos5l_wind_comp/schematic/xschem/wind_comp/wind_comp_tb.sch
-
-Circuit: ** sch_path: /foss/designs/skills/sg13cmos5l_wind_comp/schematic/xschem/wind_comp/wind_comp_tb.sch
-
-Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
-
-Using SPARSE 1.3 as Direct Linear Solver
-Note: Starting dynamic gmin stepping
-Note: Dynamic gmin stepping completed
- Reference value :  0.00000e+00
-No. of Data Rows : 1
-Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
-
-Using SPARSE 1.3 as Direct Linear Solver
-Note: Starting dynamic gmin stepping
-Note: Dynamic gmin stepping completed
-Note: Starting dynamic gmin stepping
-Note: Dynamic gmin stepping completed
- Reference value :  1.18200e+00
-No. of Data Rows : 601
-vth_l               =  3.01000e-01
-vth_h               =  8.99000e-01
-Reset re-loads circuit ** sch_path: /foss/designs/skills/sg13cmos5l_wind_comp/schematic/xschem/wind_comp/wind_comp_tb.sch
-
-Circuit: ** sch_path: /foss/designs/skills/sg13cmos5l_wind_comp/schematic/xschem/wind_comp/wind_comp_tb.sch
-
-Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
-
-Using SPARSE 1.3 as Direct Linear Solver
-Note: Starting dynamic gmin stepping
-Note: Dynamic gmin stepping completed
- Reference value :  0.00000e+00
-No. of Data Rows : 1
-Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
-
-Using SPARSE 1.3 as Direct Linear Solver
-Note: Starting dynamic gmin stepping
-Note: Dynamic gmin stepping completed
- Reference value :  1.17400e+00
-No. of Data Rows : 601
-vth_l               =  3.01000e-01
-vth_h               =  8.99000e-01
-Reset re-loads circuit ** sch_path: /foss/designs/skills/sg13cmos5l_wind_comp/schematic/xschem/wind_comp/wind_comp_tb.sch
-
-Circuit: ** sch_path: /foss/designs/skills/sg13cmos5l_wind_comp/schematic/xschem/wind_comp/wind_comp_tb.sch
-
-Doing analysis at TEMP = -40.000000 and TNOM = 27.000000
-
-Using SPARSE 1.3 as Direct Linear Solver
-Note: Starting dynamic gmin stepping
-Note: Dynamic gmin stepping completed
- Reference value :  0.00000e+00
-No. of Data Rows : 1
-Doing analysis at TEMP = -40.000000 and TNOM = 27.000000
-
-Using SPARSE 1.3 as Direct Linear Solver
-Note: Starting dynamic gmin stepping
-Note: Dynamic gmin stepping completed
- Reference value :  1.28600e+00
-No. of Data Rows : 661
-vth_l               =  3.01000e-01
-vth_h               =  8.99000e-01
-Reset re-loads circuit ** sch_path: /foss/designs/skills/sg13cmos5l_wind_comp/schematic/xschem/wind_comp/wind_comp_tb.sch
-
-Circuit: ** sch_path: /foss/designs/skills/sg13cmos5l_wind_comp/schematic/xschem/wind_comp/wind_comp_tb.sch
-
-Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
-
-Using SPARSE 1.3 as Direct Linear Solver
-Note: Starting dynamic gmin stepping
-Note: Dynamic gmin stepping completed
- Reference value :  0.00000e+00
-No. of Data Rows : 1
-Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
-
-Using SPARSE 1.3 as Direct Linear Solver
-Note: Starting dynamic gmin stepping
-Note: Dynamic gmin stepping completed
-Note: Starting dynamic gmin stepping
-Note: Dynamic gmin stepping completed
- Reference value :  1.30600e+00
-No. of Data Rows : 661
-vth_l               =  3.01000e-01
-vth_h               =  8.99000e-01
-Reset re-loads circuit ** sch_path: /foss/designs/skills/sg13cmos5l_wind_comp/schematic/xschem/wind_comp/wind_comp_tb.sch
-
-Circuit: ** sch_path: /foss/designs/skills/sg13cmos5l_wind_comp/schematic/xschem/wind_comp/wind_comp_tb.sch
-
-Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
-
-Using SPARSE 1.3 as Direct Linear Solver
-Note: Starting dynamic gmin stepping
-Note: Dynamic gmin stepping completed
- Reference value :  0.00000e+00
-No. of Data Rows : 1
-Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
-
-Using SPARSE 1.3 as Direct Linear Solver
-Note: Starting dynamic gmin stepping
-Note: Dynamic gmin stepping completed
- Reference value :  1.30600e+00
-No. of Data Rows : 661
-vth_l               =  3.01000e-01
-vth_h               =  8.99000e-01
-ASCII raw file "12.raw"
-Warning: Missing charsets in String to FontSet conversion
-
-The file "../plots/12.svg" has the Scalable Vector Graphics format.
-ngspice 2 ->
-
-## 3. Principal Code (`principal.spice`)
-
-```spice
-.param vdd=1.2 vss=0 vcm=0.6 vrise=0.3
-.param vh={vcm+vrise} vl={vcm-vrise}
-.param ibias=1u en=1.2 cload=0.1p rload=1G
-.param fin=10k vamp=0.6 tnom=27
-.param ac_vdd=0 ac_vss=0
-.temp {tnom}
-.option method=gear
-.option savecurrents
-.option filetype=ascii
-.option color0=white
-.option color1=black
-.option hcopydevtype=svg
-Vdd vdd 0 dc {vdd} ac {ac_vdd}
-Vvh vh 0 dc {vh}
-Cload vout 0 {cload}
-Rload vout vss {rload}
-Vvl vl 0 dc {vl}
-Ibias vdd ibias dc {ibias}
-Vss vss 0 dc {vss} ac {ac_vss}
-Ven en 0 dc {en}
-```
-
-## 4. Active Code (`active.spice`)
-
-```spice
-Vin vin 0 dc {vcm}
-.control
-save all
-foreach vv 1.08 1.2 1.32
-  foreach tt -40 27 125
-    alterparam vdd=$vv
-    alterparam tnom=$tt
-    reset
-    save all
-    op
-    let pstat = -i(Vdd) * v(vdd)
-    set pstat_val = $&pstat
-    dc Vin 0 $vv 2m
-    let vmid = $vv / 2
-    meas dc vth_l WHEN v(vout)=$&vmid RISE=1
-    meas dc vth_h WHEN v(vout)=$&vmid FALL=1
-    let vos_l = vth_l - 0.3
-    let vos_h = vth_h - 0.9
-    echo $vv $tt $&vos_l $&vos_h $pstat_val >> @name\\.txt
-  end
-end
-write @name\\.raw v(vin) v(vout) v(vl) v(vh)
-plot v(vin) v(vout) v(vl) v(vh) title "12_pvt_corner_analysis"
-set hcopydevtype=svg
-hardcopy ../plots/@name\\.svg v(vin) v(vout) v(vl) v(vh) title "12_pvt_corner_analysis"
-.endc
-```
-
-## 5. Xschem `code_shown.sym` Snippets (`xschem_code_shown.txt`)
-
-```text
-C {devices/code_shown.sym} -220 -160 0 0 {name=PRINCIPAL_BLOCK
-only_toplevel=true
-format="tcleval( @value )"
-value="
-.param vdd=1.2 vss=0 vcm=0.6 vrise=0.3
-.param vh={vcm+vrise} vl={vcm-vrise}
-.param ibias=1u en=1.2 cload=0.1p rload=1G
-.param fin=10k vamp=0.6 tnom=27
-.param ac_vdd=0 ac_vss=0
-.temp {tnom}
-.option method=gear
-.option savecurrents
-.option filetype=ascii
-.option color0=white
-.option color1=black
-.option hcopydevtype=svg
-Vdd vdd 0 dc {vdd} ac {ac_vdd}
-Vvh vh 0 dc {vh}
-Cload vout 0 {cload}
-Rload vout vss {rload}
-Vvl vl 0 dc {vl}
-Ibias vdd ibias dc {ibias}
-Vss vss 0 dc {vss} ac {ac_vss}
-Ven en 0 dc {en}
-"
-place=header}
-C {devices/code_shown.sym} -220 80 0 0 {name=12_pvt_corner_analysis
-only_toplevel=true
-format="tcleval( @value )"
-value="
-Vin vin 0 dc {vcm}
-.control
-save all
-foreach vv 1.08 1.2 1.32
-  foreach tt -40 27 125
-    alterparam vdd=$vv
-    alterparam tnom=$tt
-    reset
-    save all
-    op
-    let pstat = -i(Vdd) * v(vdd)
-    set pstat_val = $&pstat
-    dc Vin 0 $vv 2m
-    let vmid = $vv / 2
-    meas dc vth_l WHEN v(vout)=$&vmid RISE=1
-    meas dc vth_h WHEN v(vout)=$&vmid FALL=1
-    let vos_l = vth_l - 0.3
-    let vos_h = vth_h - 0.9
-    echo $vv $tt $&vos_l $&vos_h $pstat_val >> @name\\.txt
-  end
-end
-write @name\\.raw v(vin) v(vout) v(vl) v(vh)
-plot v(vin) v(vout) v(vl) v(vh) title \"12_pvt_corner_analysis\"
-set hcopydevtype=svg
-hardcopy ../plots/@name\\.svg v(vin) v(vout) v(vl) v(vh) title \"12_pvt_corner_analysis\"
-.endc
-"
-place=end}
-```
-
-## 6. Result Figures
-
-*No result figures attached yet.*
+### Failure Analysis
+![PVT Failure Analysis](figures/wind_comp_tb_failure_analysis.svg)

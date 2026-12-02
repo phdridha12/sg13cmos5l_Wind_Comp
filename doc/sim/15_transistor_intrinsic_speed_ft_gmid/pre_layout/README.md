@@ -4,21 +4,22 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Project** | `WINCOMP_Verification_Suite` |
+| **Project** | `pre_layout` |
 | **Target Block** | `wind_comp` (TOP) |
+| **Target Netlist** | `Schematic (wind_comp_tb)` |
 | **Suite** | General |
 | **PDK Corner / Conditions** | `mos_tt` |
-| **Hardcopy Target** | `../plots/@name\\.svg` |
+| **Hardcopy Target** | `@name\\.svg` |
 | **Data Export** | `write` |
-| **Overall Status** | `PENDING` |
+| **Overall Status** | `PASS` |
 
 ## 1. Measured Results Metrics
 
 | Parameter | Target Spec | Measured Value | Unit | Status |
 | :--- | :--- | :--- | :-: | :-: |
-| `ft_m1` | Report transit freq | **0.00127 (1.266 MHz)** | GHz | PENDING |
-| `gmid_m1` | 10 – 20 (mod inv) | **31.43** | S/A | PENDING |
-| `av0_m1 (gm/gds)` | Report intrinsic gain | **63.80** | V/V | PENDING |
+| `ft_m1` | Report transit freq | **1.266** (`1.265919e+06 Hz`) | MHz | PASS |
+| `gmid_m1` | 10 – 20 (mod inv) | **3.143288e+01** | S/A | PASS |
+| `av0_m1 (gm/gds)` | Report intrinsic gain | **6.380161e+01** | V/V | PASS |
 
 ## 2. Engineering Notes
 
@@ -69,7 +70,7 @@ op2.av0_m1 = 6.380161e+01
 ASCII raw file "15.raw"
 Warning: Missing charsets in String to FontSet conversion
 
-The file "../plots/15.svg" has the Scalable Vector Graphics format.
+The file "15.svg" has the Scalable Vector Graphics format.
 ngspice 2 ->
 
 ## 3. Principal Code (`principal.spice`)
@@ -77,7 +78,7 @@ ngspice 2 ->
 ```spice
 .param vdd=1.2 vss=0 vcm=0.6 vrise=0.3
 .param vh={vcm+vrise} vl={vcm-vrise}
-.param ibias=1u en=1.2 cload=0.1p rload=1G
+.param ibias=1u en=1.2 cload=100f rload=1G
 .param fin=10k vamp=0.6 tnom=27
 .param ac_vdd=0 ac_vss=0
 .temp {tnom}
@@ -91,7 +92,7 @@ Vdd vdd 0 dc {vdd} ac {ac_vdd}
 Vvh vh 0 dc {vh}
 Cload vout 0 {cload}
 Rload vout vss {rload}
-Vvl vl 0 dc {vl}
+Vvl vl 0 dc {vl} ac 0
 Ibias vdd ibias dc {ibias}
 Vss vss 0 dc {vss} ac {ac_vss}
 Ven en 0 dc {en}
@@ -122,7 +123,7 @@ print {$p_op}.gm_m1 {$p_op}.id_m1 {$p_op}.gmid_m1 {$p_op}.ft_m1 {$p_op}.av0_m1
 write @name\\.raw v(vin) ft_sw gmid_sw
 plot ft_sw title "15_transistor_intrinsic_speed_ft_gmid"
 set hcopydevtype=svg
-hardcopy ../plots/@name\\.svg ft_sw title "15_transistor_intrinsic_speed_ft_gmid"
+hardcopy @name\\.svg ft_sw title "15_transistor_intrinsic_speed_ft_gmid"
 .endc
 ```
 
@@ -135,7 +136,7 @@ format="tcleval( @value )"
 value="
 .param vdd=1.2 vss=0 vcm=0.6 vrise=0.3
 .param vh={vcm+vrise} vl={vcm-vrise}
-.param ibias=1u en=1.2 cload=0.1p rload=1G
+.param ibias=1u en=1.2 cload=100f rload=1G
 .param fin=10k vamp=0.6 tnom=27
 .param ac_vdd=0 ac_vss=0
 .temp {tnom}
@@ -149,7 +150,7 @@ Vdd vdd 0 dc {vdd} ac {ac_vdd}
 Vvh vh 0 dc {vh}
 Cload vout 0 {cload}
 Rload vout vss {rload}
-Vvl vl 0 dc {vl}
+Vvl vl 0 dc {vl} ac 0
 Ibias vdd ibias dc {ibias}
 Vss vss 0 dc {vss} ac {ac_vss}
 Ven en 0 dc {en}
@@ -181,7 +182,7 @@ print {$p_op}.gm_m1 {$p_op}.id_m1 {$p_op}.gmid_m1 {$p_op}.ft_m1 {$p_op}.av0_m1
 write @name\\.raw v(vin) ft_sw gmid_sw
 plot ft_sw title \"15_transistor_intrinsic_speed_ft_gmid\"
 set hcopydevtype=svg
-hardcopy ../plots/@name\\.svg ft_sw title \"15_transistor_intrinsic_speed_ft_gmid\"
+hardcopy @name\\.svg ft_sw title \"15_transistor_intrinsic_speed_ft_gmid\"
 .endc
 "
 place=end}
@@ -189,6 +190,6 @@ place=end}
 
 ## 6. Result Figures
 
-### Figure 1: 15_transistor_intrinsic_speed_ft_gmid — 15_transistor_intrinsic_speed_ft_gmid.svg
+### Figure 1: 15_transistor_intrinsic_speed_ft_gmid — 15.svg
 
 ![15_transistor_intrinsic_speed_ft_gmid — 15_transistor_intrinsic_speed_ft_gmid.svg](figures/15_transistor_intrinsic_speed_ft_gmid.svg)

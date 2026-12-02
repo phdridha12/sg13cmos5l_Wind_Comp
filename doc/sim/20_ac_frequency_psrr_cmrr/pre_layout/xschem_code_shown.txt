@@ -4,7 +4,7 @@ format="tcleval( @value )"
 value="
 .param vdd=1.2 vss=0 vcm=0.6 vrise=0.3
 .param vh={vcm+vrise} vl={vcm-vrise}
-.param ibias=1u en=1.2 cload=0.1p rload=1G
+.param ibias=1u en=1.2 cload=100f rload=1G
 .param fin=10k vamp=0.6 tnom=27
 .param ac_vdd=0 ac_vss=0
 .temp {tnom}
@@ -18,7 +18,7 @@ Vdd vdd 0 dc {vdd} ac {ac_vdd}
 Vvh vh 0 dc {vh}
 Cload vout 0 {cload}
 Rload vout vss {rload}
-Vvl vl 0 dc {vl}
+Vvl vl 0 dc {vl} ac 0
 Ibias vdd ibias dc {ibias}
 Vss vss 0 dc {vss} ac {ac_vss}
 Ven en 0 dc {en}
@@ -32,29 +32,31 @@ Vin vin 0 dc {vl} ac 1
 .control
 save all
 ac dec 50 1 100Meg
-let adm = mag(v(xcomp1.x2.vop))
+let adm = mag(v(xcomp1.x2.net1))
 set p_dm = $curplot
 alter @vin[acmag] = 0
-alterparam ac_vdd=1
-reset
-save all
+alter @vdd[acmag] = 1
+alter @vvl[acmag] = 0
 ac dec 50 1 100Meg
-let avdd = mag(v(xcomp1.x2.vop))
-let psrr_f = 20 * log10({$p_dm}.adm / avdd)
+let avdd = mag(v(xcomp1.x2.net1))
+let psrr_f = 20 * log10({$p_dm}.adm / (avdd + 1e-15))
+meas ac psrr_1k FIND psrr_f AT=1k
+meas ac psrr_1m FIND psrr_f AT=1Meg
 set p_dd = $curplot
-alterparam ac_vdd=0
-reset
-save all
 alter @vin[acmag] = 1
+alter @vdd[acmag] = 0
 alter @vvl[acmag] = 1
 ac dec 50 1 100Meg
-let acm = mag(v(xcomp1.x2.vop))
-let cmrr_f = 20 * log10({$p_dm}.adm / acm)
+let acm = mag(v(xcomp1.x2.net1))
+let cmrr_f = 20 * log10({$p_dm}.adm / (acm + 1e-15))
+meas ac cmrr_1k FIND cmrr_f AT=1k
+meas ac cmrr_1m FIND cmrr_f AT=1Meg
 let psrr_db = {$p_dd}.psrr_f
+print {$p_dd}.psrr_1k {$p_dd}.psrr_1m cmrr_1k cmrr_1m
 write @name\\.raw psrr_db cmrr_f
 plot psrr_db cmrr_f title \"20_ac_frequency_psrr_cmrr\"
 set hcopydevtype=svg
-hardcopy ../plots/@name\\.svg psrr_db cmrr_f title \"20_ac_frequency_psrr_cmrr\"
+hardcopy @name\\.svg psrr_db cmrr_f title \"20_ac_frequency_psrr_cmrr\"
 .endc
 "
 place=end}

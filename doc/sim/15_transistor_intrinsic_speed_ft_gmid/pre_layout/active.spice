@@ -20,5 +20,5 @@ print {$p_op}.gm_m1 {$p_op}.id_m1 {$p_op}.gmid_m1 {$p_op}.ft_m1 {$p_op}.av0_m1
 write @name\\.raw v(vin) ft_sw gmid_sw
 plot ft_sw title "15_transistor_intrinsic_speed_ft_gmid"
 set hcopydevtype=svg
-hardcopy ../plots/@name\\.svg ft_sw title "15_transistor_intrinsic_speed_ft_gmid"
+hardcopy @name\\.svg ft_sw title "15_transistor_intrinsic_speed_ft_gmid"
 .endc
